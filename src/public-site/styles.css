@@ -726,19 +726,63 @@ h1 {
     letter-spacing: -0.04em;
 }
 .area-features {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+    display: grid;
+    gap: 12px;
     padding: 0;
     margin: 18px 0 0;
     list-style: none;
 }
 .area-features li {
-    padding: 6px 8px;
+    padding: 12px;
     border: 1px solid var(--line);
     color: var(--muted);
-    font-size: 0.68rem;
+    font-size: 0.875rem;
     line-height: 1.4;
+}
+.capability p {
+    margin: 6px 0 10px;
+}
+.capability-mode {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.capability-mode-browser {
+    color: var(--accent);
+}
+.capability-evidence summary {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.capability-evidence div {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+.capability-evidence a {
+    overflow-wrap: anywhere;
+}
+.capability-gap {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+}
+.capability-gap p {
+    margin: 6px 0 10px;
+}
+.inventory-legend,
+.inventory-date {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.inventory-date {
+    margin: 14px 0 24px;
 }
 .scope-note-large {
     max-width: 850px;
@@ -1326,4 +1370,19 @@ h1 {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+.inventory-hero {
+    padding-top: 48px;
+    padding-bottom: 0;
+}
+.inventory-hero h1 {
+    font-size: clamp(2.2rem, 4vw, 4rem);
+}
+.inventory-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 24px;
+    font-size: 0.875rem;
 }

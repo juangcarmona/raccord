@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { routes } from "./render.mjs";
 import { resolveLocale, rootLocalePath } from "./locale.mjs";
+import { capabilityInventory, verification } from "./capability-inventory.mjs";
 
 const siteDirectory = path.dirname(fileURLToPath(import.meta.url));
 const outputDirectory = path.join(siteDirectory, "dist");
@@ -20,6 +22,124 @@ async function fileExists(file) {
 }
 
 describe("public site build", () => {
+    it("binds reviewed claims to canonical reports and the exact selected source", async () => {
+        const root = path.resolve(siteDirectory, "../..");
+        const reports = JSON.parse(
+            await readFile(
+                path.join(
+                    root,
+                    "docs/research/2026-12-04-public-capability-product-reports.json",
+                ),
+                "utf8",
+            ),
+        );
+        const selected = await readFile(
+            path.join(root, "tests/Raccord.EndToEndTests/per-pr-selection.txt"),
+        );
+        const digest = (bytes) =>
+            createHash("sha256").update(bytes).digest("hex");
+        assert.equal(digest(selected), verification.selectedJourneysSha256);
+        assert.equal(reports.sourceRevision, verification.sourceRevision);
+        assert.equal(verification.conclusion, "success");
+        assert.ok(verification.total > 0);
+        for (const key of ["errors", "failed", "skipped", "notRun"])
+            assert.equal(verification[key], 0);
+        assert.equal(
+            new Set(capabilityInventory.map((group) => group.id)).size,
+            10,
+        );
+        for (const group of capabilityInventory) {
+            assert.ok(group.claims.length > 0);
+            assert.ok(group.gap.issue > 0);
+            for (const locale of ["es", "en"])
+                assert.ok(group.gap.text[locale]?.trim());
+            for (const claim of group.claims) {
+                assert.ok(["browser", "api"].includes(claim.mode));
+                for (const locale of ["es", "en"])
+                    assert.ok(claim.text[locale]?.trim());
+                const report = reports.reports.find(
+                    (item) => item.id === claim.definition.id,
+                );
+                assert.ok(
+                    report,
+                    `${claim.id} has a real provider inspection report`,
+                );
+                assert.equal(report.digest, claim.definition.digest);
+                assert.equal(report.path, claim.definition.path);
+                assert.equal(
+                    digest(await readFile(path.join(root, report.path))),
+                    claim.definition.sourceSha256,
+                );
+                for (const field of ["test", "implementation"]) {
+                    assert.equal(
+                        digest(await readFile(path.join(root, claim[field]))),
+                        claim[`${field}Sha256`],
+                        `${claim.id}: source changed; requalify its public claim`,
+                    );
+                }
+                assert.ok(
+                    selected
+                        .toString()
+                        .includes(path.basename(claim.test, ".cs")),
+                );
+                const test = await readFile(
+                    path.join(root, claim.test),
+                    "utf8",
+                );
+                assert.equal(
+                    claim.mode,
+                    test.includes("E2ETraits.EvidenceModes.Api")
+                        ? "api"
+                        : "browser",
+                );
+            }
+        }
+    });
+    it("distinguishes browser and API capabilities and links every claim to successful evidence", async () => {
+        for (const locale of ["es", "en"]) {
+            const html = await readFile(
+                path.join(
+                    outputDirectory,
+                    locale,
+                    routes.product,
+                    "index.html",
+                ),
+                "utf8",
+            );
+            assert.match(html, /data-evidence-mode="browser"/);
+            assert.match(html, /data-evidence-mode="api"/);
+            assert.match(html, /2026-11-18/);
+            assert.doesNotMatch(html, /Product model scope|Ámbito del modelo/);
+            for (const group of capabilityInventory) {
+                assert.match(html, new RegExp(`id="${group.id}"`));
+                assert.ok(html.includes(group.gap.text[locale]));
+                assert.ok(html.includes(`/issues/${group.gap.issue}`));
+                for (const claim of group.claims) {
+                    assert.ok(
+                        html.includes(
+                            `data-capability="${group.id}-${claim.id}"`,
+                        ),
+                    );
+                    assert.ok(html.includes(claim.text[locale]));
+                    assert.ok(
+                        html.includes(
+                            `/blob/${verification.sourceRevision}/${claim.definition.path}`,
+                        ),
+                    );
+                    assert.ok(
+                        html.includes(
+                            `/blob/${verification.sourceRevision}/${claim.test}`,
+                        ),
+                    );
+                }
+            }
+            assert.ok(
+                html.includes(
+                    `/actions/runs/${verification.runId}/job/${verification.jobId}`,
+                ),
+            );
+        }
+    });
     it("renders homepage guide links as responsive cards in both locales", async () => {
         for (const locale of ["es", "en"]) {
             const homepage = await readFile(
@@ -29,7 +149,10 @@ describe("public site build", () => {
             const manualsSection = homepage.match(
                 /<section class="section section-manuals">([\s\S]*?)<\/section>/,
             )?.[1];
-            assert.ok(manualsSection, `${locale} homepage has a manuals section`);
+            assert.ok(
+                manualsSection,
+                `${locale} homepage has a manuals section`,
+            );
             assert.match(manualsSection, /<div class="guide-grid">/);
             assert.equal(
                 [...manualsSection.matchAll(/class="guide-card"/g)].length,
@@ -186,9 +309,15 @@ describe("public site build", () => {
                 [...product.matchAll(/class="area-features"/g)].length,
                 10,
             );
-            assert.equal([...product.matchAll(/<li>/g)].length, 30);
             assert.equal(
-                [...product.matchAll(/Product model scope|Ámbito del modelo/g)]
+                [...product.matchAll(/data-capability=/g)].length,
+                capabilityInventory.reduce(
+                    (count, group) => count + group.claims.length,
+                    0,
+                ),
+            );
+            assert.equal(
+                [...product.matchAll(/Verified scope|Alcance verificado/g)]
                     .length,
                 10,
             );

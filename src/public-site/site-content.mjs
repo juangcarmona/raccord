@@ -272,7 +272,7 @@ const content = {
         areasText:
             "El modelo de Raccord conecta diez áreas, desde la agenda del proyecto y los equipos hasta la factura y su trazabilidad.",
         areasNote:
-            "Este mapa explica el alcance funcional del producto. La disponibilidad de cada función se está verificando por separado; la captura muestra el flujo de factura emitida con evidencia de navegador.",
+            "El inventario distingue los flujos disponibles en pantalla, las funciones disponibles solo mediante API y el trabajo pendiente. La captura de factura usa datos ficticios.",
         manualsTitle: "Guías para usarlo y mantenerlo",
         manualsText:
             "Instrucciones para tareas concretas, escritas para las personas que llevan producción, facturación y la instalación.",
@@ -285,11 +285,11 @@ const content = {
         availability: "Estado del producto",
         maturityTitle: "Qué esperar hoy",
         maturity:
-            "El MVP está implementado y la web muestra un flujo de factura respaldado por una prueba de navegador y datos ficticios. El inventario detallado de las diez áreas está en revisión; consulta esta página como mapa del producto, no como promesa de que cada función está disponible. No hay demo alojada. Raccord no afirma cumplir requisitos legales o fiscales ni enviar facturas a organismos públicos.",
-        productTitle: "Un mapa de las operaciones",
+            "El MVP está implementado y la web muestra un flujo de factura respaldado por una prueba de navegador y datos ficticios. Consulta el inventario de las diez áreas para conocer los flujos verificados, cómo se accede a ellos y qué sigue pendiente. No hay demo alojada. Raccord no afirma cumplir requisitos legales o fiscales ni enviar facturas a organismos públicos.",
+        productTitle: "Qué puedes hacer con Raccord",
         productIntro:
-            "Raccord conecta las áreas que suelen repartirse entre herramientas distintas. Este mapa resume qué responsabilidad cubre cada parte del modelo de producto.",
-        productLabel: "Ámbito del modelo",
+            "Estos son los flujos comprobados en cada área. Cada uno enlaza su definición y sus pruebas; el trabajo pendiente aparece por separado.",
+        productLabel: "Alcance verificado",
         manualTitle: "Manuales de Raccord",
         manualIntro:
             "Aprende una tarea concreta con instrucciones claras. Las guías actuales cubren el flujo de factura con evidencia de navegador y las rutas de instalación y operación.",
@@ -447,7 +447,7 @@ const content = {
         areasText:
             "Raccord connects ten areas, from project planning and equipment to invoicing and traceability.",
         areasNote:
-            "This map explains the product's functional scope. Availability of each capability is being checked separately; the screenshot shows the issued-invoice workflow with browser evidence.",
+            "The inventory distinguishes workflows available in the app, API-only capabilities and remaining work. The invoice screenshot uses fictional data.",
         manualsTitle: "Guides to use and run it",
         manualsText:
             "Task-based instructions for the people coordinating production, billing and the installation.",
@@ -460,11 +460,11 @@ const content = {
         availability: "Product status",
         maturityTitle: "What to expect today",
         maturity:
-            "The MVP is implemented, and this site shows an invoice workflow backed by browser-test evidence and fictional data. The detailed inventory across all ten areas is still under review; use this page as a product map, not a promise that every capability is available. There is no hosted demo. Raccord does not claim legal or tax compliance or submission of invoices to public authorities.",
-        productTitle: "A map of the work",
+            "The MVP is implemented, and this site shows an invoice workflow backed by browser-test evidence and fictional data. Check the inventory across all ten areas for verified workflows, how to access them and what is still pending. There is no hosted demo. Raccord does not claim legal or tax compliance or submission of invoices to public authorities.",
+        productTitle: "What you can do with Raccord",
         productIntro:
-            "Raccord connects areas that are often split across different tools. This map summarises the responsibility of each part of the product model.",
-        productLabel: "Product model scope",
+            "These are the verified workflows in each area. Each one links to its definition and tests; remaining work is listed separately.",
+        productLabel: "Verified scope",
         manualTitle: "Raccord manuals",
         manualIntro:
             "Learn a task with clear instructions. Current guides cover the invoice workflow with browser evidence and the installation and operations paths.",

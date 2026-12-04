@@ -28,7 +28,7 @@ jobs:
         run: node --test scripts/check-design-system.test.mjs
       - name: Check Claude Code git hook guard
         run: node --test scripts/guard-git-hooks.test.mjs
-      - name: Test bounded frontend security exception
+      - name: Test frontend security gate
         run: node --test scripts/check-frontend-audit.test.mjs
 
   changes:

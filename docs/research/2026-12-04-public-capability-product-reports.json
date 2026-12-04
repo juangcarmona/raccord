@@ -1,0 +1,1375 @@
+{
+    "sourceRevision": "58c3cf4c3772998c7c6f5f30599243e1fd7876dc",
+    "reviewedOn": "2026-12-04",
+    "producer": "@prodshape/cli@0.26.1 inspect --format json",
+    "reports": [
+        {
+            "id": "CON-NO-COMPLIANCE-CLAIM",
+            "type": "constraint",
+            "title": "No legal compliance claim without verification",
+            "status": "draft",
+            "path": "docs/product/model/requirements/constraints/con-no-compliance-claim.md",
+            "digest": "sha256:a5035db4daaf71d39067c492306313089d3916634c536c81b4b91e41c7452492",
+            "outgoing": [],
+            "incoming": [
+                {
+                    "from": "FR-COMPLIANCE-002",
+                    "kind": "derived-from",
+                    "to": "CON-NO-COMPLIANCE-CLAIM"
+                }
+            ]
+        },
+        {
+            "id": "QR-LOCALIZATION",
+            "type": "quality-requirement",
+            "title": "Spanish and English interface",
+            "status": "draft",
+            "path": "docs/product/model/requirements/quality/qr-localization.md",
+            "digest": "sha256:defb01ff947a5d42bdc3b6b2fe7d58c7d3aead62e91f759c0118f40749654ddf",
+            "outgoing": [
+                {
+                    "from": "QR-LOCALIZATION",
+                    "kind": "applies-to",
+                    "to": "JRN-BILL-FINISHED-PROJECT"
+                },
+                {
+                    "from": "QR-LOCALIZATION",
+                    "kind": "applies-to",
+                    "to": "JRN-SET-UP-INVOICING"
+                }
+            ],
+            "incoming": []
+        },
+        {
+            "id": "UC-CON-IMPORT-CONTACTS",
+            "type": "use-case",
+            "title": "Import contacts from a spreadsheet",
+            "status": "active",
+            "path": "docs/product/model/use-cases/uc-con-import-contacts.md",
+            "digest": "sha256:9a964862aa671bf1c5f9648286ecf92c5ab60631ed7b30c02c3de8be38a3d587",
+            "outgoing": [
+                {
+                    "from": "UC-CON-IMPORT-CONTACTS",
+                    "kind": "bounded-context",
+                    "to": "BC-CONTACTS"
+                },
+                {
+                    "from": "UC-CON-IMPORT-CONTACTS",
+                    "kind": "governed-by",
+                    "to": "BR-CON-IMPORT-AUDIT"
+                },
+                {
+                    "from": "UC-CON-IMPORT-CONTACTS",
+                    "kind": "governed-by",
+                    "to": "BR-CON-IMPORT-ROW-ATOMICITY"
+                },
+                {
+                    "from": "UC-CON-IMPORT-CONTACTS",
+                    "kind": "primary-actor",
+                    "to": "ACT-WORKSPACE-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-CON-IMPORT-CONTACTS",
+                    "kind": "supporting-actors",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-CON-IMPORT-CONTACTS",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "CON-CON-IMPORT-FILE-FORMAT",
+                    "kind": "applies-to",
+                    "to": "UC-CON-IMPORT-CONTACTS"
+                },
+                {
+                    "from": "FR-CON-003",
+                    "kind": "derived-from",
+                    "to": "UC-CON-IMPORT-CONTACTS"
+                },
+                {
+                    "from": "JRN-PRJ-SET-UP-CONTACT-DATABASE",
+                    "kind": "steps[].use-case",
+                    "to": "UC-CON-IMPORT-CONTACTS"
+                },
+                {
+                    "from": "SB-CON-IMPORT-RECHECKS-PREVIEW",
+                    "kind": "illustrates",
+                    "to": "UC-CON-IMPORT-CONTACTS"
+                }
+            ]
+        },
+        {
+            "id": "UC-CON-TAG-CONTACTS",
+            "type": "use-case",
+            "title": "Assign tags to contacts",
+            "status": "active",
+            "path": "docs/product/model/use-cases/uc-con-tag-contacts.md",
+            "digest": "sha256:af1f71ac7046033fc189171302af491c5f8afd71ec44a444ee306be47471d3b3",
+            "outgoing": [
+                {
+                    "from": "UC-CON-TAG-CONTACTS",
+                    "kind": "bounded-context",
+                    "to": "BC-CONTACTS"
+                },
+                {
+                    "from": "UC-CON-TAG-CONTACTS",
+                    "kind": "governed-by",
+                    "to": "BR-CON-CONTACT-TAG-SCOPE"
+                },
+                {
+                    "from": "UC-CON-TAG-CONTACTS",
+                    "kind": "governed-by",
+                    "to": "BR-CON-TAG-FILTER-MODES"
+                },
+                {
+                    "from": "UC-CON-TAG-CONTACTS",
+                    "kind": "primary-actor",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-CON-TAG-CONTACTS",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT"
+                },
+                {
+                    "from": "UC-CON-TAG-CONTACTS",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT-TAG"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-CON-004",
+                    "kind": "derived-from",
+                    "to": "UC-CON-TAG-CONTACTS"
+                },
+                {
+                    "from": "JRN-PRJ-SET-UP-CONTACT-DATABASE",
+                    "kind": "steps[].use-case",
+                    "to": "UC-CON-TAG-CONTACTS"
+                },
+                {
+                    "from": "SB-CON-ORGANIZE-AND-FILTER-CONTACTS",
+                    "kind": "illustrates",
+                    "to": "UC-CON-TAG-CONTACTS"
+                }
+            ]
+        },
+        {
+            "id": "UC-CRW-ADD-CREW-MEMBER",
+            "type": "use-case",
+            "title": "Add a crew member",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-crw-add-crew-member.md",
+            "digest": "sha256:be7723dbad268d34ac8e2164cdbe23fa378fceddf0f3c80eb8aa893a47fc7ea8",
+            "outgoing": [
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "bounded-context",
+                    "to": "BC-CREW"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-ACCOUNT-INVITATION-ON-CREATION"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-AGENCY-MULTIPLE-BOOKING"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-CREW-MEMBER-MINIMUM-DATA"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-PLANNABLE-FLAG"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "primary-actor",
+                    "to": "ACT-CREW-PLANNER"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "supporting-actors",
+                    "to": "ACT-CREW-MEMBER"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "uses-terms",
+                    "to": "TERM-ACCOUNT-INVITATION-STATUS"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "uses-terms",
+                    "to": "TERM-AGENCY-CREW-RECORD"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "uses-terms",
+                    "to": "TERM-CREW-MEMBER"
+                },
+                {
+                    "from": "UC-CRW-ADD-CREW-MEMBER",
+                    "kind": "uses-terms",
+                    "to": "TERM-SKILL-TAG"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-CRW-CREW-RECORDS",
+                    "kind": "derived-from",
+                    "to": "UC-CRW-ADD-CREW-MEMBER"
+                }
+            ]
+        },
+        {
+            "id": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+            "type": "use-case",
+            "title": "Add functions to a project",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-crw-add-function-to-project.md",
+            "digest": "sha256:faf2fca89cf35d8292bd117bc66e037db9c9bb9df58632b23dc68b0e5aaaee1b",
+            "outgoing": [
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "bounded-context",
+                    "to": "BC-CREW"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-DEFAULT-FUNCTION-COPY"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-EXCLUDE-FROM-PRICE"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-FUNCTION-KIND-PRICING"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-FUNCTION-TIMING-PROPAGATION"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-ONE-OFF-NOT-REUSABLE"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "primary-actor",
+                    "to": "ACT-CREW-PLANNER"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "supporting-actors",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "uses-terms",
+                    "to": "TERM-DEFAULT-FUNCTION"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "uses-terms",
+                    "to": "TERM-FUNCTION-TIMING-MODE"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "uses-terms",
+                    "to": "TERM-ONE-OFF-FUNCTION"
+                },
+                {
+                    "from": "UC-CRW-ADD-FUNCTION-TO-PROJECT",
+                    "kind": "uses-terms",
+                    "to": "TERM-PROJECT-FUNCTION"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-CRW-FUNCTIONS",
+                    "kind": "derived-from",
+                    "to": "UC-CRW-ADD-FUNCTION-TO-PROJECT"
+                },
+                {
+                    "from": "JRN-CRW-STAFF-A-PROJECT",
+                    "kind": "steps[].use-case",
+                    "to": "UC-CRW-ADD-FUNCTION-TO-PROJECT"
+                }
+            ]
+        },
+        {
+            "id": "UC-DOC-RECORD-DELIVERY-OUTCOME",
+            "type": "use-case",
+            "title": "Record an e-mail's delivery outcome",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-doc-record-delivery-outcome.md",
+            "digest": "sha256:fb62fbd5815f9b4ed18c06c31c72f2f0b4a9ea4b04e1a39fb8947a714d8c5ef1",
+            "outgoing": [
+                {
+                    "from": "UC-DOC-RECORD-DELIVERY-OUTCOME",
+                    "kind": "bounded-context",
+                    "to": "BC-DOCUMENTS"
+                },
+                {
+                    "from": "UC-DOC-RECORD-DELIVERY-OUTCOME",
+                    "kind": "governed-by",
+                    "to": "BR-DOC-DELIVERY-STATUS-TRANSITIONS"
+                },
+                {
+                    "from": "UC-DOC-RECORD-DELIVERY-OUTCOME",
+                    "kind": "primary-actor",
+                    "to": "ACT-EMAIL-DELIVERY-SERVICE"
+                },
+                {
+                    "from": "UC-DOC-RECORD-DELIVERY-OUTCOME",
+                    "kind": "uses-terms",
+                    "to": "TERM-EMAIL-DELIVERY-STATUS"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "CON-DOC-EXTERNAL-MAIL-DELIVERY",
+                    "kind": "applies-to",
+                    "to": "UC-DOC-RECORD-DELIVERY-OUTCOME"
+                },
+                {
+                    "from": "JRN-DOC-SEND-DOCUMENT-AND-CONFIRM-RECEIPT",
+                    "kind": "steps[].use-case",
+                    "to": "UC-DOC-RECORD-DELIVERY-OUTCOME"
+                },
+                {
+                    "from": "SB-DOC-EMAIL-BOUNCED",
+                    "kind": "illustrates",
+                    "to": "UC-DOC-RECORD-DELIVERY-OUTCOME"
+                },
+                {
+                    "from": "SB-DOC-EMAIL-SENT-CONFIRMED",
+                    "kind": "illustrates",
+                    "to": "UC-DOC-RECORD-DELIVERY-OUTCOME"
+                }
+            ]
+        },
+        {
+            "id": "UC-DOC-STYLE-TEMPLATE",
+            "type": "use-case",
+            "title": "Brand the document templates",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-doc-style-template.md",
+            "digest": "sha256:7212a1688cb0b56f6e35d855bc74357efa10d689fb24ed2a6c2adc172019524b",
+            "outgoing": [
+                {
+                    "from": "UC-DOC-STYLE-TEMPLATE",
+                    "kind": "bounded-context",
+                    "to": "BC-DOCUMENTS"
+                },
+                {
+                    "from": "UC-DOC-STYLE-TEMPLATE",
+                    "kind": "primary-actor",
+                    "to": "ACT-WORKSPACE-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-DOC-STYLE-TEMPLATE",
+                    "kind": "uses-terms",
+                    "to": "TERM-DOCUMENT-STYLE"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-DOC-008",
+                    "kind": "derived-from",
+                    "to": "UC-DOC-STYLE-TEMPLATE"
+                },
+                {
+                    "from": "JRN-DOC-SET-UP-BRANDED-DOCUMENTS",
+                    "kind": "steps[].use-case",
+                    "to": "UC-DOC-STYLE-TEMPLATE"
+                }
+            ]
+        },
+        {
+            "id": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+            "type": "use-case",
+            "title": "Count equipment against expected stock",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-eqp-count-selected-equipment.md",
+            "digest": "sha256:824600d71a763df09c73e09d1a608177e9a6effcb4268c7ab3bfc15138649e8e",
+            "outgoing": [
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "bounded-context",
+                    "to": "BC-EQUIPMENT"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "governed-by",
+                    "to": "BR-EQP-COUNT-COMPLETION"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "governed-by",
+                    "to": "BR-EQP-COUNT-EXCLUDES-VIRTUAL-KITS"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "governed-by",
+                    "to": "BR-EQP-EXPECTED-STOCK"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "primary-actor",
+                    "to": "ACT-WAREHOUSE-TECHNICIAN"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "supporting-actors",
+                    "to": "ACT-EQUIPMENT-MANAGER"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-COUNT-RESULT"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-EXPECTED-WAREHOUSE-STOCK"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-INVENTORY-COUNT"
+                },
+                {
+                    "from": "UC-EQP-COUNT-SELECTED-EQUIPMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-LOST-EQUIPMENT"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-EQP-015",
+                    "kind": "derived-from",
+                    "to": "UC-EQP-COUNT-SELECTED-EQUIPMENT"
+                },
+                {
+                    "from": "JRN-EQP-KEEP-STOCK-ACCURATE",
+                    "kind": "steps[].use-case",
+                    "to": "UC-EQP-COUNT-SELECTED-EQUIPMENT"
+                }
+            ]
+        },
+        {
+            "id": "UC-FIN-RECORD-PAYMENT",
+            "type": "use-case",
+            "title": "Record a payment on an invoice",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-fin-record-payment.md",
+            "digest": "sha256:66d6b29e6b2d954fded8f81c01016ab35706adda67b9ffca21d4939713e71226",
+            "outgoing": [
+                {
+                    "from": "UC-FIN-RECORD-PAYMENT",
+                    "kind": "bounded-context",
+                    "to": "BC-INVOICING"
+                },
+                {
+                    "from": "UC-FIN-RECORD-PAYMENT",
+                    "kind": "governed-by",
+                    "to": "BR-FIN-OUTSTANDING-AMOUNT"
+                },
+                {
+                    "from": "UC-FIN-RECORD-PAYMENT",
+                    "kind": "primary-actor",
+                    "to": "ACT-BILLING-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-FIN-RECORD-PAYMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-OUTSTANDING-AMOUNT"
+                },
+                {
+                    "from": "UC-FIN-RECORD-PAYMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-PAYMENT"
+                },
+                {
+                    "from": "UC-FIN-RECORD-PAYMENT",
+                    "kind": "uses-terms",
+                    "to": "TERM-PAYMENT-STATUS"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-FIN-PAYMENTS",
+                    "kind": "derived-from",
+                    "to": "UC-FIN-RECORD-PAYMENT"
+                },
+                {
+                    "from": "JRN-FIN-STAGED-BILLING",
+                    "kind": "steps[].use-case",
+                    "to": "UC-FIN-RECORD-PAYMENT"
+                }
+            ]
+        },
+        {
+            "id": "UC-ISSUE-INVOICE",
+            "type": "use-case",
+            "title": "Issue an invoice",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-issue-invoice.md",
+            "digest": "sha256:342ce2d34a022b8a621fd91efff10751c2dd841e6f42b28c5530dbc5ead7eb63",
+            "outgoing": [
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "bounded-context",
+                    "to": "BC-INVOICING"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-AUDITED-ACTIONS"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-COMPLIANCE-OBLIGATION"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-FIN-DRAFT-PREVIEW-MARK"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-GAPLESS-NUMBERING"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-INTEGRITY-VERIFICATION"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-ISSUE-DATE-ORDER"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-ISSUE-READINESS"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-ISSUED-INVOICE-IMMUTABLE"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-OPERATION-DATE"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-PARTY-SNAPSHOT"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-SINGLE-BILLING"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "governed-by",
+                    "to": "BR-VAT-PER-RATE"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "primary-actor",
+                    "to": "ACT-BILLING-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "supporting-actors",
+                    "to": "ACT-TAX-AUTHORITY"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "uses-terms",
+                    "to": "TERM-INVOICE-FINGERPRINT"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "uses-terms",
+                    "to": "TERM-INVOICE-NUMBER"
+                },
+                {
+                    "from": "UC-ISSUE-INVOICE",
+                    "kind": "uses-terms",
+                    "to": "TERM-ISSUED-INVOICE"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-INVOICE-004",
+                    "kind": "derived-from",
+                    "to": "UC-ISSUE-INVOICE"
+                },
+                {
+                    "from": "FR-INVOICE-006",
+                    "kind": "derived-from",
+                    "to": "UC-ISSUE-INVOICE"
+                },
+                {
+                    "from": "JRN-BILL-FINISHED-PROJECT",
+                    "kind": "steps[].use-case",
+                    "to": "UC-ISSUE-INVOICE"
+                },
+                {
+                    "from": "JRN-FIN-STAGED-BILLING",
+                    "kind": "steps[].use-case",
+                    "to": "UC-ISSUE-INVOICE"
+                },
+                {
+                    "from": "QR-CONCURRENCY-CONSISTENCY",
+                    "kind": "applies-to",
+                    "to": "UC-ISSUE-INVOICE"
+                },
+                {
+                    "from": "SB-FIRST-INVOICE-NUMBER",
+                    "kind": "illustrates",
+                    "to": "UC-ISSUE-INVOICE"
+                }
+            ]
+        },
+        {
+            "id": "UC-PRJ-ADD-CONTACT",
+            "type": "use-case",
+            "title": "Add a contact",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-prj-add-contact.md",
+            "digest": "sha256:0f4847d4b221fde734392577cbb664d6b3da941fe13c01902063654466e95f84",
+            "outgoing": [
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "bounded-context",
+                    "to": "BC-CONTACTS"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-ADDRESS-ROLES"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-CONTACT-NUMBER-ASSIGNMENT"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-CONTACT-ROLES-BY-TAG"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-ONE-CONTACT-PER-AREA"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-TRAVEL-ESTIMATE-REFRESH"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "primary-actor",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "uses-terms",
+                    "to": "TERM-BILLING-ADDRESS"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT-TYPE"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "uses-terms",
+                    "to": "TERM-MAILING-ADDRESS"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "uses-terms",
+                    "to": "TERM-TRAVEL-ESTIMATE"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT",
+                    "kind": "uses-terms",
+                    "to": "TERM-VISITING-ADDRESS"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-PRJ-032",
+                    "kind": "derived-from",
+                    "to": "UC-PRJ-ADD-CONTACT"
+                }
+            ]
+        },
+        {
+            "id": "UC-PRJ-ADD-CONTACT-PERSON",
+            "type": "use-case",
+            "title": "Add a contact person",
+            "status": "active",
+            "path": "docs/product/model/use-cases/uc-prj-add-contact-person.md",
+            "digest": "sha256:dee50bc0e93b39028732687025fe68c92ecf6b8d1329e3c7735153585456a4eb",
+            "outgoing": [
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "bounded-context",
+                    "to": "BC-CONTACTS"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "governed-by",
+                    "to": "BR-CON-CONTACT-PERSON-DESIGNATIONS"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-CONTACT-PERSON-NOT-MOVABLE"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-INVOICE-RECIPIENT"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "primary-actor",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "uses-terms",
+                    "to": "TERM-ADMINISTRATIVE-CONTACT-PERSON"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT-PERSON"
+                },
+                {
+                    "from": "UC-PRJ-ADD-CONTACT-PERSON",
+                    "kind": "uses-terms",
+                    "to": "TERM-DEFAULT-CONTACT-PERSON"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-PRJ-032",
+                    "kind": "derived-from",
+                    "to": "UC-PRJ-ADD-CONTACT-PERSON"
+                }
+            ]
+        },
+        {
+            "id": "UC-PRJ-REVIEW-HISTORY",
+            "type": "use-case",
+            "title": "Review the change history of a project or contact",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-prj-review-history.md",
+            "digest": "sha256:18881581faa953aa32bc6e3bc506f22c5f526ea1fb7a22d1a40ae8db7581191f",
+            "outgoing": [
+                {
+                    "from": "UC-PRJ-REVIEW-HISTORY",
+                    "kind": "bounded-context",
+                    "to": "BC-PROJECTS"
+                },
+                {
+                    "from": "UC-PRJ-REVIEW-HISTORY",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-HISTORY-FROM-ACTIVATION"
+                },
+                {
+                    "from": "UC-PRJ-REVIEW-HISTORY",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-HISTORY-STRUCTURE"
+                },
+                {
+                    "from": "UC-PRJ-REVIEW-HISTORY",
+                    "kind": "primary-actor",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-PRJ-REVIEW-HISTORY",
+                    "kind": "uses-terms",
+                    "to": "TERM-HISTORY-LOG"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-PRJ-030",
+                    "kind": "derived-from",
+                    "to": "UC-PRJ-REVIEW-HISTORY"
+                }
+            ]
+        },
+        {
+            "id": "UC-RECORD-BILLABLE-WORK",
+            "type": "use-case",
+            "title": "Record billable work",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-record-billable-work.md",
+            "digest": "sha256:01fdd6ec53f1b0be369bfe034bd4bfea3a00a5b3ff5ba54198b254b7db538336",
+            "outgoing": [
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "bounded-context",
+                    "to": "BC-PROJECTS"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "governed-by",
+                    "to": "BR-LINE-ORDER"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "governed-by",
+                    "to": "BR-LINE-PRICING-BOUNDS"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "governed-by",
+                    "to": "BR-MONEY-ROUNDING"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "governed-by",
+                    "to": "BR-UNIT-PRICE-PRECISION"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "primary-actor",
+                    "to": "ACT-OPERATIONS-COORDINATOR"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "uses-terms",
+                    "to": "TERM-BILLABLE-LINE"
+                },
+                {
+                    "from": "UC-RECORD-BILLABLE-WORK",
+                    "kind": "uses-terms",
+                    "to": "TERM-BILLING-STATE"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-PROJECT-002",
+                    "kind": "derived-from",
+                    "to": "UC-RECORD-BILLABLE-WORK"
+                },
+                {
+                    "from": "JRN-BILL-FINISHED-PROJECT",
+                    "kind": "steps[].use-case",
+                    "to": "UC-RECORD-BILLABLE-WORK"
+                }
+            ]
+        },
+        {
+            "id": "UC-REVIEW-AUDIT-TRAIL",
+            "type": "use-case",
+            "title": "Review the audit trail of a record",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-review-audit-trail.md",
+            "digest": "sha256:76998e018b1b1b591ab6278c52a376fb388b6c12665e1c48648332eab6495d9a",
+            "outgoing": [
+                {
+                    "from": "UC-REVIEW-AUDIT-TRAIL",
+                    "kind": "bounded-context",
+                    "to": "BC-COMPLIANCE"
+                },
+                {
+                    "from": "UC-REVIEW-AUDIT-TRAIL",
+                    "kind": "governed-by",
+                    "to": "BR-AUDITED-ACTIONS"
+                },
+                {
+                    "from": "UC-REVIEW-AUDIT-TRAIL",
+                    "kind": "primary-actor",
+                    "to": "ACT-BILLING-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-REVIEW-AUDIT-TRAIL",
+                    "kind": "uses-terms",
+                    "to": "TERM-AUDIT-EVENT"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-AUDIT-001",
+                    "kind": "derived-from",
+                    "to": "UC-REVIEW-AUDIT-TRAIL"
+                }
+            ]
+        },
+        {
+            "id": "UC-WHS-BOOK-MANUALLY",
+            "type": "use-case",
+            "title": "Book packing-list equipment manually",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-whs-book-manually.md",
+            "digest": "sha256:c7a2b856f5d53f1ef57161e3ea1bdd30dec94a5e89a823c15d39bc192fc8290a",
+            "outgoing": [
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "bounded-context",
+                    "to": "BC-WAREHOUSE"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-AUTOMATIC-PROGRESS"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-BOOK-OUT-TAKES-RESERVATION"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-BOOKING-MARKS-READY"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-BOOKING-OPTIONAL-FOR-RENTAL"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-CUSTOM-STATUS-OUT"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-DEFAULT-BOOKING-TARGET"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-EARLY-RETURN-RELEASES"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-NO-EARLY-CHECK-OUT"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-SALE-STOCK-ON-BOOKING"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-SPLIT-DETACHES-FROM-VIRTUAL-KIT"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "governed-by",
+                    "to": "BR-WHS-STATUS-INDEPENDENCE"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "primary-actor",
+                    "to": "ACT-WAREHOUSE-TECHNICIAN"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "uses-terms",
+                    "to": "TERM-CHECK-IN"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "uses-terms",
+                    "to": "TERM-CHECK-OUT"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "uses-terms",
+                    "to": "TERM-PACKING-LIST"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "uses-terms",
+                    "to": "TERM-WAREHOUSE-BOOKING"
+                },
+                {
+                    "from": "UC-WHS-BOOK-MANUALLY",
+                    "kind": "uses-terms",
+                    "to": "TERM-WAREHOUSE-STATUS"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-WHS-027",
+                    "kind": "derived-from",
+                    "to": "UC-WHS-BOOK-MANUALLY"
+                },
+                {
+                    "from": "SB-WHS-ALL-AT-STATUS-PROPOSES",
+                    "kind": "illustrates",
+                    "to": "UC-WHS-BOOK-MANUALLY"
+                },
+                {
+                    "from": "SB-WHS-BOOKING-UNMARKED-SUBPROJECT",
+                    "kind": "illustrates",
+                    "to": "UC-WHS-BOOK-MANUALLY"
+                },
+                {
+                    "from": "SB-WHS-EARLY-RETURN-RELEASES",
+                    "kind": "illustrates",
+                    "to": "UC-WHS-BOOK-MANUALLY"
+                },
+                {
+                    "from": "SB-WHS-NO-EARLY-BOOKING",
+                    "kind": "illustrates",
+                    "to": "UC-WHS-BOOK-MANUALLY"
+                }
+            ]
+        },
+        {
+            "id": "UC-WSP-CREATE-WORKSPACE",
+            "type": "use-case",
+            "title": "Set up the company installation",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-wsp-create-workspace.md",
+            "digest": "sha256:bad3a5a4eae32e934a6ace45458a66c14eb33fbcfa02c2c1c22c7c3b922cc0fe",
+            "outgoing": [
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "bounded-context",
+                    "to": "BC-WORKSPACE"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-BREACHED-PASSWORD-CHECK"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-DEFAULT-TIME-ZONE-BASELINE"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-NEW-USER-DEFAULT-ROLE"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "primary-actor",
+                    "to": "ACT-WORKSPACE-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "uses-terms",
+                    "to": "TERM-PERSONAL-PROFILE"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "uses-terms",
+                    "to": "TERM-PREDEFINED-ROLE"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "uses-terms",
+                    "to": "TERM-SAMPLE-DATA"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "uses-terms",
+                    "to": "TERM-WORKSPACE"
+                },
+                {
+                    "from": "UC-WSP-CREATE-WORKSPACE",
+                    "kind": "uses-terms",
+                    "to": "TERM-WORKSPACE-LANGUAGE"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-WSP-025",
+                    "kind": "derived-from",
+                    "to": "UC-WSP-CREATE-WORKSPACE"
+                },
+                {
+                    "from": "JRN-WSP-SET-UP-WORKSPACE",
+                    "kind": "steps[].use-case",
+                    "to": "UC-WSP-CREATE-WORKSPACE"
+                }
+            ]
+        },
+        {
+            "id": "UC-WSP-MANAGE-ROLE",
+            "type": "use-case",
+            "title": "Create or edit a user role",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-wsp-manage-role.md",
+            "digest": "sha256:afdfe2af3c8762da5cbbecba231a9156769b0715ae10f67949a2bb4fd6ccb405",
+            "outgoing": [
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "bounded-context",
+                    "to": "BC-WORKSPACE"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-AVAILABILITY-RIGHTS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-DOCUMENT-ACCESS-PERMISSION"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-CRW-TIME-REGISTRATION-RIGHTS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-FIN-FINANCIAL-VISIBILITY"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-PRJ-NOTE-WITHOUT-EDIT-RIGHTS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-CONFIDENTIAL-FIELDS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-CREW-RATES-WITH-PROJECT-ACCESS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-DASHBOARD-RESPECTS-PERMISSIONS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-DELETE-NEEDS-EDIT"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-EXTRA-ITEMS-OVERRIDE"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-FILE-DOWNLOAD-LEVELS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-FILES-ON-READONLY-RECORDS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-FULL-ROLE-STILL-RESTRICTABLE"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-HIDDEN-MODULES"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-INVOICE-CREATE-IMPLIES-ACCESS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-LAST-SEEN-REQUIRES-LOGIN-RIGHTS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-LOCATION-CONTACT-WINDOW"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-OWN-SENT-EMAILS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-PLANNED-EQUIPMENT-APP"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-PROJECT-ACCESS-IMPLICATIONS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-ROLE-EDITOR-SELF-ELEVATION"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-TAGS-WITHIN-ACCESSIBLE-MODULES"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-TASK-RIGHTS-IN-SIDEBAR"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-TEMPLATE-AND-COLUMN-SET-SCOPE"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-WAREHOUSE-ALL-PROJECTS"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "primary-actor",
+                    "to": "ACT-WORKSPACE-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "uses-terms",
+                    "to": "TERM-ACCESS-LEVEL"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "uses-terms",
+                    "to": "TERM-OWN-RECORD"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "uses-terms",
+                    "to": "TERM-ROLE-PERMISSION"
+                },
+                {
+                    "from": "UC-WSP-MANAGE-ROLE",
+                    "kind": "uses-terms",
+                    "to": "TERM-USER-ROLE"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-WSP-010",
+                    "kind": "derived-from",
+                    "to": "UC-WSP-MANAGE-ROLE"
+                },
+                {
+                    "from": "FR-WSP-012",
+                    "kind": "derived-from",
+                    "to": "UC-WSP-MANAGE-ROLE"
+                },
+                {
+                    "from": "JRN-WSP-SET-UP-WORKSPACE",
+                    "kind": "steps[].use-case",
+                    "to": "UC-WSP-MANAGE-ROLE"
+                }
+            ]
+        },
+        {
+            "id": "UC-WSP-SET-LANGUAGE",
+            "type": "use-case",
+            "title": "Set workspace or personal language",
+            "status": "draft",
+            "path": "docs/product/model/use-cases/uc-wsp-set-language.md",
+            "digest": "sha256:4e1830ebc5acc09bdedf5900f8543f6d29ee5a13439f608dfb055a43bf972aed",
+            "outgoing": [
+                {
+                    "from": "UC-WSP-SET-LANGUAGE",
+                    "kind": "bounded-context",
+                    "to": "BC-WORKSPACE"
+                },
+                {
+                    "from": "UC-WSP-SET-LANGUAGE",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-LANGUAGE-SCOPES"
+                },
+                {
+                    "from": "UC-WSP-SET-LANGUAGE",
+                    "kind": "primary-actor",
+                    "to": "ACT-WORKSPACE-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-WSP-SET-LANGUAGE",
+                    "kind": "supporting-actors",
+                    "to": "ACT-CREW-MEMBER"
+                },
+                {
+                    "from": "UC-WSP-SET-LANGUAGE",
+                    "kind": "uses-terms",
+                    "to": "TERM-PROFILE-LANGUAGE"
+                },
+                {
+                    "from": "UC-WSP-SET-LANGUAGE",
+                    "kind": "uses-terms",
+                    "to": "TERM-WORKSPACE-LANGUAGE"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-WSP-018",
+                    "kind": "derived-from",
+                    "to": "UC-WSP-SET-LANGUAGE"
+                },
+                {
+                    "from": "JRN-WSP-SET-UP-WORKSPACE",
+                    "kind": "steps[].use-case",
+                    "to": "UC-WSP-SET-LANGUAGE"
+                }
+            ]
+        }
+    ]
+}

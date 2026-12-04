@@ -33,6 +33,18 @@ if (
         root,
         "node_modules/@arcshape/cli/src/bin/arcshape.mjs",
     );
+    const revision = spawnSync("git", ["rev-parse", "HEAD"], {
+        cwd: root,
+        encoding: "utf8",
+    });
+    if (revision.error) throw revision.error;
+    if (
+        revision.status !== 0 ||
+        !/^[0-9a-f]{40,64}$/.test(revision.stdout.trim())
+    )
+        throw new Error(
+            "An immutable source revision is required for architecture links",
+        );
     for (const args of [
         ["validate", "--docs", "docs/architecture/arc42", "--links"],
         [
@@ -44,6 +56,8 @@ if (
             "mermaid",
             "--title",
             "Raccord architecture",
+            "--source-ref",
+            revision.stdout.trim(),
             "--out",
             resolve(output),
         ],

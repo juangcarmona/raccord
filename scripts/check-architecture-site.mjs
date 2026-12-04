@@ -97,6 +97,24 @@ try {
                                 .getPropertyValue("--raccord-cloud")
                                 .trim(),
                         diagrams: figures.map((figure) => ({
+                            sourceLinks: [
+                                ...figure.querySelectorAll("figcaption a"),
+                            ].every((link) =>
+                                /\/(?:blob|commit)\/[0-9a-f]{40,64}(?:\/|$)/.test(
+                                    link.href,
+                                ),
+                            ),
+                            frame:
+                                getComputedStyle(figure).backgroundColor ===
+                                color("--raccord-white"),
+                            caption:
+                                getComputedStyle(
+                                    figure.querySelector("figcaption"),
+                                ).color === color("--raccord-slate"),
+                            link:
+                                getComputedStyle(
+                                    figure.querySelector("figcaption a"),
+                                ).color === color("--raccord-action"),
                             accessible: Boolean(
                                 figure.getAttribute("aria-label") ||
                                     figure.querySelector("svg title")
@@ -155,6 +173,26 @@ try {
                     `${size}/${appearance}: canonical reader surface`,
                 );
                 for (const diagram of result.diagrams) {
+                    assert.equal(
+                        diagram.sourceLinks,
+                        true,
+                        `section ${section}: mutable source links`,
+                    );
+                    assert.equal(
+                        diagram.frame,
+                        true,
+                        `section ${section}: noncanonical diagram frame`,
+                    );
+                    assert.equal(
+                        diagram.caption,
+                        true,
+                        `section ${section}: noncanonical diagram caption`,
+                    );
+                    assert.equal(
+                        diagram.link,
+                        true,
+                        `section ${section}: noncanonical diagram link`,
+                    );
                     assert.equal(
                         diagram.accessible,
                         true,

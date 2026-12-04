@@ -22,4 +22,4 @@ Delivery gate: open one PR, inspect its exact-head CI and retain the actual outc
 
 - [x] Replace the retired renderer with installed ArcShape and its canonical section-directory layout; update active workflows and source links.
 - [x] Preserve the canonical visual tokens with an original theme integration, drift regressions and actual desktop/mobile browser captures.
-- [ ] Validate the complete candidate and inspect new exact-head CI before reporting readiness; record the real outcome and remaining owner publication gate.
+- [x] Validate the complete candidate and inspect new exact-head CI before reporting readiness; record the real outcome and remaining owner publication gate.

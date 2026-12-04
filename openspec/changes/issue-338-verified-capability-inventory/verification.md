@@ -13,3 +13,5 @@
 <!-- pdac:cite id="QR-LOCALIZATION" digest="sha256:defb01ff947a5d42bdc3b6b2fe7d58c7d3aead62e91f759c0118f40749654ddf" -->
 
 <!-- pdac:cite id="CON-NO-COMPLIANCE-CLAIM" digest="sha256:a5035db4daaf71d39067c492306313089d3916634c536c81b4b91e41c7452492" -->
+
+The first exact-head CI47364912242 correctly failed the existing filesystem security scan on root tooling DOMPurify3.4.17 (CVE-2026-144292); the original failed receipt is retained. The root audit also identified vulnerable cross-spawn/ws transitive packages. Compatible exact root overrides patch those transitive dependencies without upgrading the pinned Lighthouse/OpenSpec providers or changing audit thresholds. A fresh exact-head CI must qualify this correction.

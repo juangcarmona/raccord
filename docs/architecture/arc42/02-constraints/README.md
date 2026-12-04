@@ -21,7 +21,7 @@ description: Records the technical, organizational, and legal constraints that s
 
 - AGPLv3 code; the Raccord brand is not licensed by the code license (ADR-0002).
 - Raccord must run without any external operations platform. Optional import tooling reads customer-provided files and lives outside the core domain.
-- No third-party wording, screens, branding or implementation is reused; capability research stays private (see [research](../../research/README.md)).
+- No third-party wording, screens, branding or implementation is reused; capability research stays private (see [research](../../../research/README.md)).
 - Spanish tax requirements come from official AEAT/BOE sources; legal compliance is not claimed without review.
 - No secrets, customer data, generated PDFs or local state in Git.
 

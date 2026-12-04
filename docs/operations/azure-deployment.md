@@ -1,6 +1,6 @@
 # Azure deployment (Bicep)
 
-Templates: `deploy/azure/bicep/main.bicep` and modules. Topology: [arc42 §7](../architecture/arc42/07-deployment-view.md).
+Templates: `deploy/azure/bicep/main.bicep` and modules. Topology: [arc42 §7](../architecture/arc42/07-deployment-view/README.md).
 
 ## Prerequisites
 

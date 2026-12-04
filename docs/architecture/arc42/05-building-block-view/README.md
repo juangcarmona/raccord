@@ -18,9 +18,9 @@ flowchart LR
     aspire["Raccord.Aspire"] -. local orchestration .-> web
     aspire -. local resources .-> database
     aspire -. local emulator .-> documents
-    classDef current fill:#e6f4ea,stroke:#1b5e36,color:#163b25,stroke-width:1.5px
-    classDef boundary fill:#eaf2f8,stroke:#245679,color:#123045,stroke-width:1.5px
-    classDef optional fill:#fff4d6,stroke:#805500,color:#3e2d00,stroke-width:1.5px,stroke-dasharray:5 4
+    classDef current stroke-width:1.5px
+    classDef boundary stroke-width:1.5px
+    classDef optional stroke-width:1.5px,stroke-dasharray:5 4
     class web,database,documents current
     class browser boundary
     class aspire optional
@@ -59,7 +59,7 @@ flowchart LR
     modules --> moduleContracts["Module contracts"]
     infrastructure --> moduleContracts
     infrastructure --> domain
-    classDef current fill:#e6f4ea,stroke:#1b5e36,color:#163b25,stroke-width:1.5px
+    classDef current stroke-width:1.5px
     class web,application,modules,infrastructure,domain,contracts,moduleContracts current
 ```
 
@@ -70,7 +70,7 @@ flowchart TB
     accTitle: Frontend dependency direction
     app["src/app<br/>shell and route composition"] --> features["src/features<br/>auth, projects, contacts, invoicing, organization"]
     features --> shared["src/shared<br/>API client, UI, hooks, formatting, i18n"]
-    classDef current fill:#e6f4ea,stroke:#1b5e36,color:#163b25,stroke-width:1.5px
+    classDef current stroke-width:1.5px
     class app,features,shared current
 ```
 

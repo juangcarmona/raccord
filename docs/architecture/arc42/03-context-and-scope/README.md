@@ -16,15 +16,15 @@ flowchart LR
     api["Scoped API caller"] -->|HTTP API or calendar feed| raccord
     raccord -->|download| files["PDF and structured exports"]
     future["Tax network submission<br/>future seam, not connected"]
-    classDef current fill:#e6f4ea,stroke:#1b5e36,color:#163b25,stroke-width:1.5px
-    classDef boundary fill:#eaf2f8,stroke:#245679,color:#123045,stroke-width:1.5px
-    classDef future fill:#fff4d6,stroke:#805500,color:#3c2900,stroke-width:1.5px,stroke-dasharray:5 4
+    classDef current stroke-width:1.5px
+    classDef boundary stroke-width:1.5px
+    classDef future stroke-width:1.5px,stroke-dasharray:5 4
     class raccord current
     class user,api,files boundary
     class future future
 ```
 
-The browser UI and protected JSON API are served from the same web host. Scoped API callers use explicit integration credentials; the application also provides a personal calendar feed. Files are produced for download or received through the API. The tax-submission seam remains local and has no network sender (see [compliance seam](../compliance-seam.md)).
+The browser UI and protected JSON API are served from the same web host. Scoped API callers use explicit integration credentials; the application also provides a personal calendar feed. Files are produced for download or received through the API. The tax-submission seam remains local and has no network sender (see [compliance seam](../../compliance-seam.md)).
 
 ## Technical context
 
@@ -36,9 +36,9 @@ flowchart LR
     web -->|document storage adapter| documents[("Configured document storage")]
     migrate["One-shot migration command"] -->|schema updates| database
     web -. optional telemetry .-> collector["OTLP collector"]
-    classDef current fill:#e6f4ea,stroke:#1b5e36,color:#163b25,stroke-width:1.5px
-    classDef boundary fill:#eaf2f8,stroke:#245679,color:#123045,stroke-width:1.5px
-    classDef optional fill:#fff4d6,stroke:#805500,color:#3c2900,stroke-width:1.5px,stroke-dasharray:5 4
+    classDef current stroke-width:1.5px
+    classDef boundary stroke-width:1.5px
+    classDef optional stroke-width:1.5px,stroke-dasharray:5 4
     class web,database,documents current
     class browser,migrate boundary
     class collector optional

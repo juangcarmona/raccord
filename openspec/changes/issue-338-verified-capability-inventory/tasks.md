@@ -17,3 +17,9 @@
 The full audit on 2026-12-04 reports cross-spawn critical/high advisories and react-router high advisories; the historical picomatch approval expired on 2026-11-24 and is not extended. Update the existing dependencies to patched compatible releases, retire the expired configuration, retain the raw report and restore an unconditional high/critical gate. Regression tests must show that neither the former advisory nor a malformed or understated report can pass. Application contracts and the accepted product model remain unchanged; full candidate CI requalifies the updated dependencies.
 
 Delivery gate: open one PR, inspect its exact-head CI and retain the actual outcomes before reporting readiness. Merge and production publication remain outside this owner request.
+
+## Owner-approved architecture tooling migration
+
+- [x] Replace the retired renderer with installed ArcShape and its canonical section-directory layout; update active workflows and source links.
+- [x] Preserve the canonical visual tokens with an original theme integration, drift regressions and actual desktop/mobile browser captures.
+- [ ] Validate the complete candidate and inspect new exact-head CI before reporting readiness; record the real outcome and remaining owner publication gate.

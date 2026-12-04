@@ -21,11 +21,10 @@ beforeEach(async () => {
             ":root { --ink: var(--raccord-ink); --paper: var(--raccord-cloud); --paper-raised: var(--raccord-white); --line: var(--raccord-border); --accent: var(--raccord-action); --accent-hover: var(--raccord-action-hover); --focus-width: var(--raccord-focus-width); --focus-offset: var(--raccord-focus-offset); --space-4: var(--raccord-space-4); --radius-md: var(--raccord-radius-md); }",
         "tools/static-site/static-site.mjs":
             'readFileSync(resolve(root, "docs/design/tokens.css")); :root{--bg:var(--raccord-cloud);--panel:var(--raccord-selected-soft);--surface:var(--raccord-white);--ink:var(--raccord-ink);--text:var(--raccord-ink);--muted:var(--raccord-slate);--line:var(--raccord-border);--accent:var(--raccord-action);--pass:var(--raccord-success);--fail:var(--raccord-error);--flaky:var(--raccord-warning)}',
-        "tools/arc42-snapshot/generate.mjs":
-            'resolve(docsDir, "../../design/tokens.css")',
-        "tools/arc42-snapshot/shell.mjs":
-            "--bg: var(--raccord-cloud); --panel: var(--raccord-selected-soft); --raise: var(--raccord-white); --ink: var(--raccord-ink); --accent: var(--raccord-action); --space-4: var(--raccord-space-4); --radius-md: var(--raccord-radius-md); --focus-width: var(--raccord-focus-width)",
-        "tools/arc42-snapshot/render.mjs": "primaryColor: '#0b1020'",
+        "scripts/build-architecture-site.mjs":
+            'readFile("docs/design/tokens.css")',
+        "scripts/architecture-site.css":
+            "--bg: var(--raccord-cloud); --panel: var(--raccord-selected-soft); --raise: var(--raccord-white); --ink: var(--raccord-ink); --accent: var(--raccord-action); --space-4: var(--raccord-space-4); --radius-md: var(--raccord-radius-md); --focus-width: var(--raccord-focus-width); fill: var(--raccord-success-soft); fill: var(--raccord-warning-soft); color: var(--raccord-ink); stroke: var(--raccord-slate)",
         "docs/design/token-exceptions.md": "Mermaid mirrors canonical values.",
     };
     for (const [file, contents] of Object.entries(files)) {
@@ -51,7 +50,10 @@ test("rejects a missing surface token import", async () => {
 });
 
 test("rejects an app container that omits the canonical token file", async () => {
-    await writeFile(path.join(root, "deploy/docker/Dockerfile"), "FROM node:24-alpine");
+    await writeFile(
+        path.join(root, "deploy/docker/Dockerfile"),
+        "FROM node:24-alpine",
+    );
     assert.ok(
         (await checkDesignSystem(root)).some((error) =>
             error.includes("app container: does not load"),
@@ -113,12 +115,39 @@ test("rejects legacy palette drift in a surface stylesheet", async () => {
     );
 });
 
-test("rejects an outdated literal required by the diagram renderer", async () => {
-    const file = path.join(root, "tools/arc42-snapshot/render.mjs");
-    await writeFile(file, "primaryColor: '#010101'");
+test("rejects architecture colors that bypass canonical tokens", async () => {
+    const file = path.join(root, "scripts/architecture-site.css");
+    await writeFile(file, ".node { fill: #010101; }");
     assert.ok(
         (await checkDesignSystem(root)).some((error) =>
-            error.includes("architecture diagrams: #010101"),
+            error.includes("literal colors bypass canonical tokens"),
+        ),
+    );
+});
+
+test("rejects architecture diagram references to nonexistent canonical tokens", async () => {
+    await writeFile(
+        path.join(root, "scripts/architecture-site.css"),
+        ".node { fill: var(--raccord-invented); }",
+    );
+    assert.ok(
+        (await checkDesignSystem(root)).some((error) =>
+            error.includes("unknown token --raccord-invented"),
+        ),
+    );
+});
+
+test("checks explicit dark overrides as well as automatic appearance contrast", async () => {
+    const file = path.join(root, "docs/design/tokens.css");
+    const source = await readFile(file, "utf8");
+    await writeFile(
+        file,
+        source +
+            '@media(prefers-color-scheme: dark) { :root { --raccord-action: #075a88; } } :root[data-appearance="dark"] { --raccord-action: #f5f7fa; }',
+    );
+    assert.ok(
+        (await checkDesignSystem(root)).some((error) =>
+            error.includes("--raccord-action on --raccord-cloud contrast"),
         ),
     );
 });

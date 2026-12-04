@@ -37,3 +37,7 @@ The full graph was compiled read-only. The attached provider inspection report m
 ## Required security maintenance discovered during qualification
 
 The full audit on 2026-12-04 reports cross-spawn critical/high advisories and react-router high advisories; the historical picomatch approval expired on 2026-11-24 and is not extended. Update the existing dependencies to patched compatible releases, retire the expired configuration, retain the raw report and restore an unconditional high/critical gate. Regression tests must show that neither the former advisory nor a malformed or understated report can pass. Application contracts and the accepted product model remain unchanged; full candidate CI requalifies the updated dependencies.
+
+## Owner-approved architecture tooling migration
+
+On 2026-12-04 the owner explicitly approved replacing the retired architecture-docs tool as the remaining qualification prerequisite. Use the already installed ArcShape 0.4.0, its twelve section-directory Markdown layout and the root patched dependency graph. Retire the local renderer copy and its independent lock, migrate every active workflow caller, and retain an original small canonical-token theme integration with drift tests and real browser captures. Preserve authored diagram semantics, rendering sanitization, accessibility, workflow publication conditions and historical evidence; no production execution is authorized.

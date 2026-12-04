@@ -21,6 +21,9 @@ require_path "$public_workflow" '.github/workflows/public-site.yml'
 require_path "$engineering_workflow" 'src/**'
 require_path "$engineering_workflow" '!src/public-site/**'
 require_path "$engineering_workflow" '.github/workflows/engineering-site.yml'
+require_path "$engineering_workflow" 'scripts/*architecture*'
+require_path "$engineering_workflow" 'docs/design/**'
+require_path "$engineering_workflow" 'package-lock.json'
 if grep -Fq -- 'openspec/changes/nightly-e2e-and-documentation-site/**' "$engineering_workflow"; then
   printf 'OpenSpec-only changes must not trigger the engineering-site workflow\n' >&2
   exit 1

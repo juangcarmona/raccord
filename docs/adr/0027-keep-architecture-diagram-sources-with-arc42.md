@@ -34,4 +34,4 @@ We will keep architecture diagrams as Mermaid source beside the owning arc42 pro
 - Issues: [#253](https://github.com/juangcarmona/raccord/issues/253), [#259](https://github.com/juangcarmona/raccord/issues/259), [#257](https://github.com/juangcarmona/raccord/issues/257), [#260](https://github.com/juangcarmona/raccord/issues/260)
 - OpenSpec change: [architecture-diagrams](../../openspec/changes/architecture-diagrams/)
 - Guide: [arc42 diagram visual language](../architecture/arc42/diagrams/visual-language.md)
-- Static snapshot: [arc42 snapshot generator](../../tools/arc42-snapshot/generate.mjs)
+- Static snapshot: [ArcShape site integration](../../scripts/build-architecture-site.mjs)

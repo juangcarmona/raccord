@@ -102,7 +102,7 @@ This flow follows `src/Raccord.Application/Invoicing/InvoicingWorkflow.cs` and t
 
 ## R-5 Future: VERI*FACTU submission
 
-A background worker claims pending compliance records per issuer in order, builds/sends batches, stores evidence, and handles outages and rejections (see [compliance seam](../compliance-seam.md)).
+A background worker claims pending compliance records per issuer in order, builds/sends batches, stores evidence, and handles outages and rejections (see [compliance seam](../../compliance-seam.md)).
 
 For task progression, the Projects coordination service validates the configured status, moves the task, and recalculates project progress from statuses marked complete.
 

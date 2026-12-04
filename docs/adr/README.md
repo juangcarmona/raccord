@@ -2,7 +2,7 @@
 
 This directory holds Raccord's Architecture Decision Records (ADRs), one file per decision, named `NNNN-<slug>.md`. Each record keeps its status, date, context, consequences and rejected alternatives in the record itself.
 
-Records are immutable in spirit. To reverse or replace a decision, write a new record with the next number and mark the old one `Superseded by ADR-NNNN`; never rewrite an accepted record. The record template lives with the ADR skill. Accepted decisions that shape the current architecture are also indexed in [arc42 section 9](../architecture/arc42/09-architecture-decisions.md).
+Records are immutable in spirit. To reverse or replace a decision, write a new record with the next number and mark the old one `Superseded by ADR-NNNN`; never rewrite an accepted record. The record template lives with the ADR skill. Accepted decisions that shape the current architecture are also indexed in [arc42 section 9](../architecture/arc42/09-architecture-decisions/README.md).
 
 | ADR      | Title                                                                                                                                                              | Status                 | Date       |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ---------- |

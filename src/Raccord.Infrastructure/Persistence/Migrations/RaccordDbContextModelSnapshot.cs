@@ -1221,6 +1221,41 @@ namespace Raccord.Infrastructure.Persistence.Migrations
                     b.ToTable("contact_folders", "contacts");
                 });
 
+            modelBuilder.Entity("Raccord.Infrastructure.Persistence.ContactNumberSeriesRow", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<string>("CurrentNumber")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("current_number");
+
+                    b.Property<string>("Prefix")
+                        .IsRequired()
+                        .HasMaxLength(63)
+                        .HasColumnType("character varying(63)")
+                        .HasColumnName("prefix");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_contact_number_series");
+
+                    b.ToTable("contact_number_series", "workspace", t =>
+                        {
+                            t.HasCheckConstraint("ck_contact_number_series_counter", "current_number ~ '^(0|[1-9][0-9]{0,63})$' AND length(prefix) + length(current_number) <= 64");
+
+                            t.HasCheckConstraint("ck_contact_number_series_singleton", "id = 1");
+                        });
+                });
+
             modelBuilder.Entity("Raccord.Infrastructure.Persistence.ContactPersonRow", b =>
                 {
                     b.Property<Guid>("Id")

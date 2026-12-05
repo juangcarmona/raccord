@@ -7,6 +7,7 @@ export type CurrentUser = {
     displayName: string | null;
     preferredLanguage: string;
     canManageRoles: boolean;
+    canConfigureWorkspace: boolean;
 };
 type AuthState = {
     status: "loading" | "signed-out" | "signed-in";

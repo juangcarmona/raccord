@@ -117,13 +117,23 @@ internal static class AuthenticationEndpoints
             user.Email ?? string.Empty,
             user.DisplayName,
             user.PreferredLanguage,
-            await CanManageRolesAsync(user, users, roles).ConfigureAwait(false)
+            await HasAnyPermissionAsync(
+                    user,
+                    users,
+                    roles,
+                    PermissionCatalog.RolesRead,
+                    PermissionCatalog.RolesEdit
+                )
+                .ConfigureAwait(false),
+            await HasAnyPermissionAsync(user, users, roles, PermissionCatalog.OrganizationEdit)
+                .ConfigureAwait(false)
         );
 
-    private static async Task<bool> CanManageRolesAsync(
+    private static async Task<bool> HasAnyPermissionAsync(
         RaccordUser user,
         UserManager<RaccordUser> users,
-        RoleManager<IdentityRole<Guid>> roles
+        RoleManager<IdentityRole<Guid>> roles,
+        params string[] permissions
     )
     {
         foreach (var roleName in await users.GetRolesAsync(user).ConfigureAwait(false))
@@ -140,16 +150,7 @@ internal static class AuthenticationEndpoints
                     string.Equals(claim.Type, PermissionCatalog.ClaimType, StringComparison.Ordinal)
                     && (
                         string.Equals(claim.Value, PermissionCatalog.All, StringComparison.Ordinal)
-                        || string.Equals(
-                            claim.Value,
-                            PermissionCatalog.RolesRead,
-                            StringComparison.Ordinal
-                        )
-                        || string.Equals(
-                            claim.Value,
-                            PermissionCatalog.RolesEdit,
-                            StringComparison.Ordinal
-                        )
+                        || permissions.Contains(claim.Value, StringComparer.Ordinal)
                     )
                 )
             )
@@ -170,6 +171,7 @@ internal static class AuthenticationEndpoints
         string Email,
         string? DisplayName,
         string PreferredLanguage,
-        bool CanManageRoles
+        bool CanManageRoles,
+        bool CanConfigureWorkspace
     );
 }

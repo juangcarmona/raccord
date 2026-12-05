@@ -97,6 +97,7 @@ builder.Services.AddScoped<InvoicingWorkflow>();
 builder.Services.AddScoped<VatCatalogWorkflow>();
 builder.Services.AddScoped<InboundEInvoiceWorkflow>();
 builder.Services.AddScoped<OrganizationSettings>();
+builder.Services.AddScoped<ContactNumberSettings>();
 builder.Services.AddScoped<AuditLog>();
 builder.Services.AddScoped<InstallationSetup>();
 builder

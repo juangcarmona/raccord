@@ -1,13 +1,16 @@
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Raccord.Modules.Contacts.Contracts;
+using Raccord.Modules.Workspace.Contracts;
 using Raccord.SharedKernel.Parties;
 
 namespace Raccord.Infrastructure.Persistence.Repositories;
 
-internal sealed class CustomerRepository(RaccordDbContext db)
+internal sealed class CustomerRepository(
+    RaccordDbContext db,
+    IContactNumberSeriesStore numberSeries
+)
     : IPartyDirectory,
         IPartyWriter,
         IContactDirectory,
@@ -130,6 +133,7 @@ internal sealed class CustomerRepository(RaccordDbContext db)
 
     public async Task AddAsync(PartySnapshot party, CancellationToken cancellationToken)
     {
+        await numberSeries.LockAsync(cancellationToken).ConfigureAwait(false);
         var row = new CustomerRow
         {
             Id = party.Id,
@@ -217,6 +221,7 @@ internal sealed class CustomerRepository(RaccordDbContext db)
 
     public async Task AddContactAsync(ContactSnapshot contact, CancellationToken cancellationToken)
     {
+        await numberSeries.LockAsync(cancellationToken).ConfigureAwait(false);
         var row = new CustomerRow
         {
             Id = contact.Id,
@@ -238,6 +243,7 @@ internal sealed class CustomerRepository(RaccordDbContext db)
         CancellationToken cancellationToken
     )
     {
+        await numberSeries.LockAsync(cancellationToken).ConfigureAwait(false);
         var row = await db
             .Customers.Include(customer => customer.Roles)
             .FirstOrDefaultAsync(customer => customer.Id == contact.Id, cancellationToken)
@@ -586,13 +592,9 @@ internal sealed class CustomerRepository(RaccordDbContext db)
     {
         while (true)
         {
-            var value = await db
-                .Database.SqlQueryRaw<long>(
-                    "SELECT nextval('contacts.contact_number_seq') AS \"Value\""
-                )
-                .SingleAsync(cancellationToken)
+            var candidate = await numberSeries
+                .NextCandidateAsync(cancellationToken)
                 .ConfigureAwait(false);
-            var candidate = value.ToString(CultureInfo.InvariantCulture);
             if (
                 !await db
                     .Customers.AnyAsync(

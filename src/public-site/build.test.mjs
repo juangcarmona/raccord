@@ -108,7 +108,7 @@ describe("public site build", () => {
             );
             assert.match(html, /data-evidence-mode="browser"/);
             assert.match(html, /data-evidence-mode="api"/);
-            assert.match(html, /2026-11-18/);
+            assert.ok(html.includes(`datetime="${verification.verifiedOn}"`));
             assert.doesNotMatch(html, /Product model scope|Ámbito del modelo/);
             for (const group of capabilityInventory) {
                 assert.match(html, new RegExp(`id="${group.id}"`));

@@ -1,7 +1,6 @@
 {
-    "sourceRevision": "58c3cf4c3772998c7c6f5f30599243e1fd7876dc",
-    "reviewedOn": "2026-12-04",
     "producer": "@prodshape/cli@0.26.1 inspect --format json",
+    "reviewedOn": "2026-12-05",
     "reports": [
         {
             "id": "CON-NO-COMPLIANCE-CLAIM",
@@ -1370,6 +1369,49 @@
                     "to": "UC-WSP-SET-LANGUAGE"
                 }
             ]
+        },
+        {
+            "id": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES",
+            "type": "use-case",
+            "title": "Configure the contact-number series",
+            "status": "active",
+            "path": "docs/product/model/use-cases/uc-wsp-configure-contact-number-series.md",
+            "digest": "sha256:d7b20b9fb1594516f238f61f81bdee41d519563ca44b9b56dd5a9030b4904004",
+            "outgoing": [
+                {
+                    "from": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES",
+                    "kind": "bounded-context",
+                    "to": "BC-WORKSPACE"
+                },
+                {
+                    "from": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES",
+                    "kind": "governed-by",
+                    "to": "BR-WSP-CONTACT-NUMBER-SERIES-CONFIGURATION"
+                },
+                {
+                    "from": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES",
+                    "kind": "primary-actor",
+                    "to": "ACT-WORKSPACE-ADMINISTRATOR"
+                },
+                {
+                    "from": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES",
+                    "kind": "uses-terms",
+                    "to": "TERM-CONTACT-NUMBER"
+                }
+            ],
+            "incoming": [
+                {
+                    "from": "FR-WSP-030",
+                    "kind": "derived-from",
+                    "to": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES"
+                },
+                {
+                    "from": "SB-WSP-CONTACT-NUMBER-SERIES-ALLOCATION",
+                    "kind": "illustrates",
+                    "to": "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES"
+                }
+            ]
         }
-    ]
+    ],
+    "sourceRevision": "f52cb911050354de033c7d5c5f95ad56a4cae00c"
 }

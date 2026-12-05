@@ -621,6 +621,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/contact-number-series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactNumberSeriesResponse"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateContactNumberSeriesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactNumberSeriesResponse"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/invoice-series": {
         parameters: {
             query?: never;
@@ -6930,6 +6988,13 @@ export interface components {
             };
             errors: string[];
         };
+        /** @description The contact series; the counter is a decimal string to preserve integer precision. */
+        ContactNumberSeriesResponse: {
+            prefix: string;
+            currentNumber: string;
+            /** Format: uint32 */
+            version: number;
+        };
         /** @description Current organization data assigned to one contact. */
         ContactOrganizationResponse: {
             /** Format: uuid */
@@ -7283,6 +7348,7 @@ export interface components {
             displayName: null | string;
             preferredLanguage: string;
             canManageRoles: boolean;
+            canConfigureWorkspace: boolean;
         };
         /** @description A customer. */
         CustomerResponse: {
@@ -8436,6 +8502,13 @@ export interface components {
             parentId: null | string;
             /** Format: int32 */
             position: number;
+        };
+        /** @description Changes future contact allocation using the version last read by the administrator. */
+        UpdateContactNumberSeriesRequest: {
+            prefix: null | string;
+            currentNumber: string;
+            /** Format: uint32 */
+            version: number;
         };
         UpdateCrewMemberRequest: {
             firstName: string;

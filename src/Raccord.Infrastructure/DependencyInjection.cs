@@ -142,6 +142,7 @@ public static class DependencyInjection
     private static void RegisterWorkspaceServices(IServiceCollection services)
     {
         services.AddScoped<WorkspaceRepository>();
+        services.AddScoped<IContactNumberSeriesStore, ContactNumberSeriesRepository>();
         services.AddScoped<IWorkspaceStore>(provider =>
             provider.GetRequiredService<WorkspaceRepository>()
         );

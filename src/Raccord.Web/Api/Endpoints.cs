@@ -201,6 +201,7 @@ internal static class Endpoints
     {
         var organization = api.MapGroup("/organization").WithTags("Organization");
         MapIssuerProfile(organization);
+        ContactNumberSeriesEndpoints.MapContactNumberSeries(organization);
         MapIssuerIdentityChanges(organization);
         api.MapGet(
                 "/invoice-series",

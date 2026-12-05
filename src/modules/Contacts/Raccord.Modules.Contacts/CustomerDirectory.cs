@@ -53,9 +53,17 @@ public sealed class CustomerDirectory
             customer.BillingAddress.ToAddress(),
             customer.Email
         );
-        await writer.AddAsync(party, cancellationToken).ConfigureAwait(false);
-        await unitOfWork.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        return ToResponse(party);
+        return await unitOfWork
+            .ExecuteAsync(
+                async ct =>
+                {
+                    await writer.AddAsync(party, ct).ConfigureAwait(false);
+                    await unitOfWork.SaveChangesAsync(ct).ConfigureAwait(false);
+                    return ToResponse(party);
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
     }
 
     /// <summary>Lists customers.</summary>

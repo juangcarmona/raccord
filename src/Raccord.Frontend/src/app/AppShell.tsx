@@ -57,6 +57,11 @@ export function AppShell() {
                                     <NavLink to="/settings/roles">{t("nav.roles")}</NavLink>
                                 </li>
                             )}
+                            {auth.user?.canConfigureWorkspace && (
+                                <li>
+                                    <NavLink to="/settings/contact-numbers">{t("nav.contactNumbers")}</NavLink>
+                                </li>
+                            )}
                         </ul>
                     </nav>
                 </aside>

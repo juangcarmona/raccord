@@ -288,7 +288,10 @@ jobs:
 
       - name: Generate the architecture snapshot
         if: needs.prepare.outputs.build_architecture == 'true'
-        run: node scripts/build-architecture-site.mjs "$GITHUB_WORKSPACE/_site/architecture/index.html"
+        run: |
+          node scripts/build-architecture-site.mjs "$RUNNER_TEMP/raccord-architecture/index.html"
+          mkdir -p "$GITHUB_WORKSPACE/_site/architecture"
+          cp "$RUNNER_TEMP/raccord-architecture/index.html" "$GITHUB_WORKSPACE/_site/architecture/index.html"
 
       - name: Generate the ProductShape model explorer
         if: needs.prepare.outputs.build_model == 'true'

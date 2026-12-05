@@ -498,6 +498,52 @@
         }
       }
     },
+    "/api/organization/contact-number-series": {
+      "get": {
+        "tags": [
+          "Organization"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactNumberSeriesResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Organization"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactNumberSeriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactNumberSeriesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/invoice-series": {
       "get": {
         "tags": [
@@ -6614,6 +6660,27 @@
         },
         "description": "A row shown during preview or returned as a rejected import row."
       },
+      "ContactNumberSeriesResponse": {
+        "required": [
+          "prefix",
+          "currentNumber",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string"
+          },
+          "currentNumber": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "uint32"
+          }
+        },
+        "description": "The contact series; the counter is a decimal string to preserve integer precision."
+      },
       "ContactOrganizationResponse": {
         "required": [
           "contactId",
@@ -7759,7 +7826,8 @@
           "email",
           "displayName",
           "preferredLanguage",
-          "canManageRoles"
+          "canManageRoles",
+          "canConfigureWorkspace"
         ],
         "type": "object",
         "properties": {
@@ -7779,6 +7847,9 @@
             "type": "string"
           },
           "canManageRoles": {
+            "type": "boolean"
+          },
+          "canConfigureWorkspace": {
             "type": "boolean"
           }
         }
@@ -11076,6 +11147,30 @@
           }
         },
         "description": "Changes a folder's name, parent or sibling position."
+      },
+      "UpdateContactNumberSeriesRequest": {
+        "required": [
+          "prefix",
+          "currentNumber",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "currentNumber": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "uint32"
+          }
+        },
+        "description": "Changes future contact allocation using the version last read by the administrator."
       },
       "UpdateCrewMemberRequest": {
         "required": [

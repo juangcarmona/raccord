@@ -18,6 +18,8 @@ public sealed class RaccordDbContext(DbContextOptions<RaccordDbContext> options)
     /// <summary>Database-backed data-protection keys used to keep sessions across restarts.</summary>
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = null!;
 
+    internal DbSet<ContactNumberSeriesRow> ContactNumberSeries => Set<ContactNumberSeriesRow>();
+
     internal DbSet<CustomerRow> Customers => Set<CustomerRow>();
 
     internal DbSet<ContactPersonRow> ContactPersons => Set<ContactPersonRow>();

@@ -82,11 +82,9 @@ public sealed class ContactImportDirectory(
 
             try
             {
-                await unitOfWork
-                    .ExecuteAsync(
-                        token => contacts.CreateAsync(ToSaveRequest(parsedRow.Values), token),
-                        cancellationToken
-                    )
+                // CreateAsync owns the atomic per-row allocation and contact transaction.
+                await contacts
+                    .CreateAsync(ToSaveRequest(parsedRow.Values), cancellationToken)
                     .ConfigureAwait(false);
                 accepted++;
             }

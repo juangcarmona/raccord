@@ -205,15 +205,7 @@ public sealed class ContactsDirectoryTests(PostgresContainer postgres) : IAsyncL
     public async Task Contacts_Should_SkipASequenceValueAlreadyEnteredManually()
     {
         await CreateAsync(
-            new SaveContactRequest(
-                "Company",
-                "Manual Number",
-                "10001",
-                null,
-                null,
-                null,
-                ["Supplier"]
-            )
+            new SaveContactRequest("Company", "Manual Number", "1", null, null, null, ["Supplier"])
         );
 
         var assigned = await CreateAsync(
@@ -228,7 +220,7 @@ public sealed class ContactsDirectoryTests(PostgresContainer postgres) : IAsyncL
             )
         );
 
-        assigned.ContactNumber.ShouldBe("10002");
+        assigned.ContactNumber.ShouldBe("2");
     }
 
     [Fact]

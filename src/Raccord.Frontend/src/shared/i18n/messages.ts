@@ -49,6 +49,21 @@ const es = {
     "nav.settings": "Empresa emisora",
     "nav.vat": "Impuestos",
     "nav.roles": "Roles y permisos",
+    "nav.contactNumbers": "Numeración de contactos",
+    "contactNumbers.title": "Numeración de contactos",
+    "contactNumbers.intro": "Configura cómo se asignan los números a los contactos nuevos.",
+    "contactNumbers.preservation":
+        "Este cambio solo afecta a las asignaciones futuras. Los números de los contactos existentes se conservan.",
+    "contactNumbers.saved": "Numeración guardada.",
+    "contactNumbers.prefix": "Prefijo",
+    "contactNumbers.prefixHint": "Texto fijo antes del número. Déjalo vacío para usar solo números.",
+    "contactNumbers.current": "Número actual",
+    "contactNumbers.currentHint": "Se asignará el primer número libre posterior al actual, sin ceros de relleno.",
+    "contactNumbers.reload": "Recargar configuración",
+    "error.contact-number-series.invalid":
+        "Usa un número entero igual o mayor que cero. El prefijo y el número pueden ocupar hasta 64 caracteres en total.",
+    "error.contact-number-series.exhausted":
+        "La numeración ha alcanzado su límite. Cambia la configuración antes de crear otro contacto.",
     "state.loading": "Cargando…",
     "state.error": "No se ha podido cargar la información.",
     "state.retry": "Reintentar",
@@ -344,6 +359,22 @@ const en: Record<MessageKey, string> = {
     "nav.settings": "Issuing company",
     "nav.vat": "VAT settings",
     "nav.roles": "Roles and permissions",
+    "nav.contactNumbers": "Contact numbering",
+    "contactNumbers.title": "Contact numbering",
+    "contactNumbers.intro": "Configure how numbers are assigned to new contacts.",
+    "contactNumbers.preservation":
+        "This change only affects future assignments. Existing contact numbers are preserved.",
+    "contactNumbers.saved": "Numbering saved.",
+    "contactNumbers.prefix": "Prefix",
+    "contactNumbers.prefixHint": "Fixed text before the number. Leave empty to use numbers only.",
+    "contactNumbers.current": "Current number",
+    "contactNumbers.currentHint":
+        "The first available number after the current value will be assigned, without zero padding.",
+    "contactNumbers.reload": "Reload settings",
+    "error.contact-number-series.invalid":
+        "Use a nonnegative whole number. The prefix and number together can contain up to 64 characters.",
+    "error.contact-number-series.exhausted":
+        "The numbering limit has been reached. Change the settings before creating another contact.",
     "state.loading": "Loading…",
     "state.error": "The information could not be loaded.",
     "state.retry": "Retry",

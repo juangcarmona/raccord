@@ -21,12 +21,20 @@ public sealed class ContactsDirectory(IContactDirectory contacts, IContactsUnitO
         ArgumentNullException.ThrowIfNull(request);
         var contact = CreateContact(request);
         var snapshot = ToSnapshot(contact.Id, contact);
-        await contacts.AddContactAsync(snapshot, cancellationToken).ConfigureAwait(false);
-        await unitOfWork.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        var saved = await contacts
-            .FindContactAsync(contact.Id, cancellationToken)
+        return await unitOfWork
+            .ExecuteAsync(
+                async ct =>
+                {
+                    await contacts.AddContactAsync(snapshot, ct).ConfigureAwait(false);
+                    await unitOfWork.SaveChangesAsync(ct).ConfigureAwait(false);
+                    var saved = await contacts
+                        .FindContactAsync(contact.Id, ct)
+                        .ConfigureAwait(false);
+                    return ToResponse(saved!)!;
+                },
+                cancellationToken
+            )
             .ConfigureAwait(false);
-        return ToResponse(saved!)!;
     }
 
     /// <summary>Returns a contact creation validation error without persisting the contact.</summary>
@@ -61,27 +69,35 @@ public sealed class ContactsDirectory(IContactDirectory contacts, IContactsUnitO
     )
     {
         ArgumentNullException.ThrowIfNull(request);
-        var existing = await contacts.FindContactAsync(id, cancellationToken).ConfigureAwait(false);
-        if (existing is null)
-        {
-            return null;
-        }
+        return await unitOfWork
+            .ExecuteAsync<ContactResponse?>(
+                async ct =>
+                {
+                    var existing = await contacts.FindContactAsync(id, ct).ConfigureAwait(false);
+                    if (existing is null)
+                    {
+                        return null;
+                    }
 
-        var contact = Contact.Register(
-            ParseType(request.Type),
-            request.LegalName,
-            request.TaxId,
-            ToAddress(request.Address),
-            request.Email,
-            request.ContactNumber,
-            ParseRoles(request.Roles)
-        );
-        var updated = ToSnapshot(id, contact);
-        await contacts.UpdateContactAsync(updated, cancellationToken).ConfigureAwait(false);
-        await unitOfWork.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        return ToResponse(
-            await contacts.FindContactAsync(id, cancellationToken).ConfigureAwait(false)
-        );
+                    var contact = Contact.Register(
+                        ParseType(request.Type),
+                        request.LegalName,
+                        request.TaxId,
+                        ToAddress(request.Address),
+                        request.Email,
+                        request.ContactNumber,
+                        ParseRoles(request.Roles)
+                    );
+                    var updated = ToSnapshot(id, contact);
+                    await contacts.UpdateContactAsync(updated, ct).ConfigureAwait(false);
+                    await unitOfWork.SaveChangesAsync(ct).ConfigureAwait(false);
+                    return ToResponse(
+                        await contacts.FindContactAsync(id, ct).ConfigureAwait(false)
+                    );
+                },
+                cancellationToken
+            )
+            .ConfigureAwait(false);
     }
 
     /// <summary>Lists contacts in deterministic pages, optionally filtered by role.</summary>

@@ -14,6 +14,7 @@ public sealed class DatabaseMaintenance(
     RaccordDbContext db,
     IPartyDirectory parties,
     IPartyWriter partyWriter,
+    IContactsUnitOfWork contactsUnitOfWork,
     IWorkspaceStore workspace,
     UserManager<RaccordUser> users,
     InstallationSetup installation,
@@ -72,15 +73,28 @@ public sealed class DatabaseMaintenance(
             null,
             "admin@agencia.example"
         );
-        await partyWriter.AddAsync(producer, cancellationToken).ConfigureAwait(false);
-        await partyWriter.AddAsync(agency, cancellationToken).ConfigureAwait(false);
-
-        db.Projects.AddRange(
-            CreateShootDemoProject(producer.Id),
-            CreateStreamingDemoProject(agency.Id)
-        );
-        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        await SeedCustomersAndProjectsAsync(producer, agency, cancellationToken)
+            .ConfigureAwait(false);
     }
+
+    private Task<bool> SeedCustomersAndProjectsAsync(
+        PartySnapshot producer,
+        PartySnapshot agency,
+        CancellationToken cancellationToken
+    ) =>
+        contactsUnitOfWork.ExecuteAsync(
+            async ct =>
+            {
+                await partyWriter.AddAsync(producer, ct).ConfigureAwait(false);
+                await partyWriter.AddAsync(agency, ct).ConfigureAwait(false);
+                db.Projects.AddRange(
+                    CreateShootDemoProject(producer.Id),
+                    CreateStreamingDemoProject(agency.Id)
+                );
+                return true;
+            },
+            cancellationToken
+        );
 
     private static Project CreateShootDemoProject(Guid producerId)
     {

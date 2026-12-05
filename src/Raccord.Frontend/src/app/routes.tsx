@@ -22,6 +22,8 @@ import { ContactsPage } from "../features/contacts/ContactsPage";
 import { ContactFormPage } from "../features/contacts/ContactFormPage";
 import { ContactImportPage } from "../features/contacts/ContactImportPage";
 import { ContactOrganizationPage } from "../features/contacts/ContactOrganizationPage";
+import { RequireWorkspaceConfiguration } from "../features/auth/RequireWorkspaceConfiguration";
+import { ContactNumberSettingsPage } from "../features/organization/ContactNumberSettingsPage";
 
 export const routes: RouteObject[] = [
     { path: "sign-in", element: <SignInPage /> },
@@ -49,6 +51,10 @@ export const routes: RouteObject[] = [
                     { path: "invoices/:id", element: <InvoicePage /> },
                     { path: "settings/issuer", element: <IssuerSettingsPage /> },
                     { path: "settings/vat", element: <VatCatalogSettingsPage /> },
+                    {
+                        element: <RequireWorkspaceConfiguration />,
+                        children: [{ path: "settings/contact-numbers", element: <ContactNumberSettingsPage /> }],
+                    },
                     {
                         element: <RequireRoleManagement />,
                         children: [{ path: "settings/roles", element: <RolesPage /> }],

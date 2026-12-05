@@ -1,0 +1,81 @@
+---
+title: Building block view
+arc42-section: "05"
+description: Decomposes Raccord into deployable building blocks, modules, and their responsibilities.
+---
+<!-- markdownlint-disable MD025 -->
+
+# 5. Building block view
+
+## Level 1 — deployable and projects
+
+```mermaid
+flowchart LR
+    accTitle: Deployable building blocks and their responsibilities
+    browser["Browser<br/>React SPA"] -->|same-origin| web["Raccord.Web<br/>API host and SPA files"]
+    web --> database[("PostgreSQL<br/>application state")]
+    web --> documents[("Document storage<br/>filesystem or blob")]
+    aspire["Raccord.Aspire"] -. local orchestration .-> web
+    aspire -. local resources .-> database
+    aspire -. local emulator .-> documents
+    classDef current stroke-width:1.5px
+    classDef boundary stroke-width:1.5px
+    classDef optional stroke-width:1.5px,stroke-dasharray:5 4
+    class web,database,documents current
+    class browser boundary
+    class aspire optional
+```
+
+The solution entry points are `src/root/Raccord.Web/Raccord.Web.csproj` and `src/root/Raccord.Aspire/Raccord.Aspire.csproj`; they link source from `src/Raccord.Web` and `src/Raccord.Aspire`. The web project composes application, infrastructure, shared libraries and five module implementations. In the diagram, the web host represents those in-process project references; the source boundaries are shown separately below.
+
+| Block | Responsibility | Evidence |
+| --- | --- | --- |
+| `Raccord.Web` | HTTP API, authentication and SPA hosting | `src/Raccord.Web/Program.cs`, `src/Raccord.Web/Api/Endpoints.cs` |
+| `Raccord.Application` | Cross-module workflows, including invoice operations | `src/Raccord.Application/` |
+| `Raccord.Domain` and `Raccord.Contracts` | Shared domain rules and API contracts | `src/Raccord.Domain/`, `src/Raccord.Contracts/` |
+| `Raccord.Infrastructure` | EF Core persistence, storage and module adapters | `src/Raccord.Infrastructure/DependencyInjection.cs` |
+| Contacts module | Company/person contact directory, tags and optional folders, spreadsheet import, customer compatibility projection and party lookup for projects and invoices | `src/modules/Contacts/` |
+| Workspace module | Issuer settings and invoice series | `src/modules/Workspace/` |
+| Projects module | Projects, crew, project context, time and coordination | `src/modules/Projects/` |
+| Invoicing module | Invoice contracts and lifecycle, VAT class and scheme catalog workflows | `src/modules/Invoicing/`, `src/Raccord.Application/Invoicing/` |
+| Compliance module | Audit and compliance records | `src/modules/Compliance/` |
+
+Project coordination and project context are owned by the Projects module. Invoicing consumes module contracts for contacts, projects and workspace data; infrastructure implements persistence adapters against those contracts.
+
+VAT catalog use cases are owned by Invoicing. Projects calls the Invoicing pricing contract to validate a selected class/scheme pair and records the stable identities and effective percentage with each billable line; the UI reads and edits catalog values through the Invoicing API.
+
+## Level 2 — domain modules
+
+The dependency direction remains `Raccord.Web` → application and module implementations → module contracts and shared abstractions. `Raccord.Infrastructure` supplies database and document-store adapters; modules do not depend on the web host. Project references and architecture tests enforce this boundary.
+
+```mermaid
+flowchart LR
+    accTitle: Backend project dependency direction
+    web["Raccord.Web"] --> application["Raccord.Application"]
+    web --> modules["Five module implementations"]
+    web --> infrastructure["Raccord.Infrastructure"]
+    application --> domain["Raccord.Domain"]
+    application --> contracts["Raccord.Contracts"]
+    modules --> moduleContracts["Module contracts"]
+    infrastructure --> moduleContracts
+    infrastructure --> domain
+    classDef current stroke-width:1.5px
+    class web,application,modules,infrastructure,domain,contracts,moduleContracts current
+```
+
+## Level 2 — frontend
+
+```mermaid
+flowchart TB
+    accTitle: Frontend dependency direction
+    app["src/app<br/>shell and route composition"] --> features["src/features<br/>auth, projects, contacts, invoicing, organization"]
+    features --> shared["src/shared<br/>API client, UI, hooks, formatting, i18n"]
+    classDef current stroke-width:1.5px
+    class app,features,shared current
+```
+
+The frontend entry point composes authentication around the router; the authenticated application routes and the public sign-in route are defined in `src/Raccord.Frontend/src/main.tsx` and `src/Raccord.Frontend/src/app/routes.tsx`.
+
+The Contacts feature owns the `/contacts` directory, create/edit forms the spreadsheet import flow for `UC-CON-IMPORT-CONTACTS`, and contact-local organization with server-side any/all tag, folder and role filters; the `/customers` route remains the customer-only compatibility view used by existing workflows. Project selectors and invoice preparation continue to resolve parties by the stable customer identifier through the Contacts module contract.
+
+The generic concurrency-conflict exception belongs to SharedKernel so Contacts can reject an expected import-row conflict through its persistence port without a dependency on Application; the root host retains the existing HTTP conflict mapping.

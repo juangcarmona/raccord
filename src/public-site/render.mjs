@@ -1,4 +1,5 @@
 import { getSiteContent } from "./site-content.mjs";
+import { capabilityInventory, verification } from "./capability-inventory.mjs";
 
 const routes = {
     home: "",
@@ -71,12 +72,38 @@ function home(t, up, assets) {
 <section class="maturity-strip"><span class="status-dot"></span><div><strong>${esc(t.maturityTitle)}</strong><p>${esc(t.maturity)}</p></div><a href="${up}arquitectura/">${esc(t.engineeringTitle)} →</a></section></main>`;
 }
 
-function product(t, up) {
-    const all = t.boundedContexts.map(
-        (item, i) =>
-            `<article class="area-card area-card-large" id="${item.id}"><span class="area-index">${String(i + 1).padStart(2, "0")}</span><div><p class="card-eyebrow">${esc(t.productLabel)}</p><h2>${esc(item[t.language][0])}</h2><p>${esc(item[t.language][1])}</p><ul class="area-features">${item.features[t.language].map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul></div></article>`,
+function product(t) {
+    const source = `https://github.com/juangcarmona/raccord/blob/${verification.sourceRevision}/`;
+    const run = `https://github.com/juangcarmona/raccord/actions/runs/${verification.runId}/job/${verification.jobId}`;
+    const all = t.boundedContexts.map((item, i) => {
+        const group = capabilityInventory.find((entry) => entry.id === item.id);
+        const claims = group.claims
+            .map(
+                (claim) =>
+                    `<li class="capability" data-capability="${item.id}-${claim.id}" data-evidence-mode="${claim.mode}"><span class="capability-mode capability-mode-${claim.mode}">${localeText(t.language, claim.mode === "browser" ? "En pantalla" : "Solo API", claim.mode === "browser" ? "In the app" : "API only")}</span><p>${esc(claim.text[t.language])}</p><details class="capability-evidence"><summary>${localeText(t.language, "Ver definición y pruebas", "View definition and tests")}</summary><div><a href="${source}${esc(claim.definition.path)}">${localeText(t.language, "Definición del producto", "Product definition")}</a><a href="${source}${esc(claim.implementation)}">${localeText(t.language, "Código del flujo", "Workflow source")}</a><a href="${source}${esc(claim.test)}">${localeText(t.language, "Prueba de este flujo", "Workflow test")}</a><a href="${run}">${localeText(t.language, "Ejecución correcta", "Successful execution")}</a></div></details></li>`,
+            )
+            .join("");
+        return `<article class="area-card area-card-large" id="${item.id}"><span class="area-index">${String(i + 1).padStart(2, "0")}</span><div><p class="card-eyebrow">${esc(t.productLabel)}</p><h2>${esc(item[t.language][0])}</h2><ul class="area-features">${claims}</ul><div class="capability-gap"><strong>${localeText(t.language, "Sigue pendiente", "Still pending")}</strong><p>${esc(group.gap.text[t.language])}</p><a href="https://github.com/juangcarmona/raccord/issues/${group.gap.issue}">${localeText(t.language, "Seguir este trabajo", "Follow this work")} ↗</a></div></div></article>`;
+    });
+    const legend = localeText(
+        t.language,
+        "En pantalla: el flujo está disponible en la aplicación. Solo API: existe una interfaz para integraciones, pero no una pantalla propia para ese flujo.",
+        "In the app: the workflow is available through the application screens. API only: an integration interface exists, but there is no dedicated screen for that workflow.",
     );
-    return `<main id="contenido"><section class="page-hero"><p class="eyebrow">${esc(t.nav.product)}</p><h1>${esc(t.productTitle)}</h1><p class="hero-lede">${esc(t.productIntro)}</p><a class="button button-primary" href="${up}manuales/">${esc(t.nav.manuals)} <span aria-hidden="true">→</span></a></section><section class="section"><div class="product-map">${all.join("")}</div><div class="scope-note scope-note-large"><strong>${esc(t.availability)}</strong><p>${esc(t.areasNote)}</p></div><div class="inline-callout"><h2>${esc(t.workflowTitle)}</h2><p>${esc(t.workflowText)}</p>${imageFigure(t, "../../")}</div></section></main>`;
+    const reviewed = localeText(
+        t.language,
+        "Pruebas funcionales",
+        "Functional tests",
+    );
+    const sources = localeText(
+        t.language,
+        "Revisión de fuentes",
+        "Source review",
+    );
+    const navigation = t.boundedContexts
+        .map((item) => `<a href="#${item.id}">${esc(item[t.language][0])}</a>`)
+        .join("");
+    return `<main id="contenido"><section class="page-hero inventory-hero"><p class="eyebrow">${esc(t.nav.product)}</p><h1>${esc(t.productTitle)}</h1><p class="hero-lede">${esc(t.productIntro)}</p><p class="inventory-legend">${legend}</p><p class="inventory-date"><a href="${run}">${reviewed}: <time datetime="${verification.verifiedOn}">${verification.verifiedOn}</time></a> · ${sources}: <time datetime="${verification.reviewedOn}">${verification.reviewedOn}</time></p><nav class="inventory-navigation" aria-label="${localeText(t.language, "Áreas del inventario", "Inventory areas")}">${navigation}</nav></section><section class="section"><div class="product-map">${all.join("")}</div><div class="scope-note scope-note-large"><strong>${esc(t.availability)}</strong><p>${esc(t.areasNote)}</p><p>${esc(t.maturity)}</p></div><div class="inline-callout"><h2>${esc(t.workflowTitle)}</h2><p>${esc(t.workflowText)}</p>${imageFigure(t, "../../")}</div></section></main>`;
 }
 
 function guideIndex(t, up) {

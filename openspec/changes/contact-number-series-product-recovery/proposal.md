@@ -27,4 +27,8 @@ None. Runtime delivery remains a later slice in #437.
 
 ## Impact
 
-Product artifacts and their retained decision record only, plus this bound recovery plan and a process lesson. No application, dependency, workflow or infrastructure change. Original PR #399, source commits, complete provider report and the native blocked assessment remain preserved. Application on a branch does not merge the definition into main, implement the settings or supply a native review binding.
+Product artifacts and their retained decision record, this bound recovery plan and process lessons. The current-main reconciliation also stages a fresh ArcShape output before copying it into the restored engineering-site build tree, correcting the existing publisher migration failure without weakening provider output protection. No application, dependency or infrastructure change. Original PR #399, source commits, complete provider report and the native blocked assessment remain preserved. Application on a branch does not merge the definition into main, implement the settings or supply a native review binding.
+
+## Current-main reconciliation — 2026-12-05
+
+The owner requested continuing #397 after merging #460. Merge the current main history normally, preserve all existing applied numbering artifact bytes and later Workspace decisions, and retain both branches of the process ledger. Validate the combined accepted model and every current citation again. CI47491888279 exposed the publisher attempting to overwrite a restored legacy HTML file; render into a fresh runner-temporary directory and copy the successful result only into the explicit generated site path. This is a source workflow correction; no manual production execution is included.

@@ -86,7 +86,7 @@ export async function checkDesignSystem(
         const foregroundValues = colorValues(foreground);
         const backgroundValues = colorValues(background);
         if (!foregroundValues.length || !backgroundValues.length) continue;
-        for (const theme of [0, 1]) {
+        for (const theme of [0, 1, 2]) {
             const ratio = contrast(
                 foregroundValues[Math.min(theme, foregroundValues.length - 1)],
                 backgroundValues[Math.min(theme, backgroundValues.length - 1)],
@@ -121,12 +121,12 @@ export async function checkDesignSystem(
         ],
         [
             "architecture snapshot",
-            "tools/arc42-snapshot/generate.mjs",
-            /resolve\(docsDir, ['"]\.\.\/\.\.\/design\/tokens\.css['"]\)/,
+            "scripts/build-architecture-site.mjs",
+            /docs\/design\/tokens\.css/,
         ],
         [
             "architecture snapshot styles",
-            "tools/arc42-snapshot/shell.mjs",
+            "scripts/architecture-site.css",
             /var\(--raccord-/,
         ],
     ];
@@ -188,7 +188,7 @@ export async function checkDesignSystem(
             },
         ],
         [
-            "tools/arc42-snapshot/shell.mjs",
+            "scripts/architecture-site.css",
             {
                 "--bg": "var(--raccord-cloud)",
                 "--panel": "var(--raccord-selected-soft)",
@@ -239,13 +239,27 @@ export async function checkDesignSystem(
         !exceptions.includes("canonical values")
     )
         errors.push("Design-specific exceptions must be documented");
-    const diagramConfig = await read("tools/arc42-snapshot/render.mjs");
-    for (const [, color] of diagramConfig.matchAll(
-        /(?:Color|Text|Border|lineColor|background):\s*'?(#[0-9a-f]{3,8})'?/gi,
+    const diagramStyles = await read("scripts/architecture-site.css");
+    if (/#[0-9a-f]{3,8}\b|rgba?\(/i.test(diagramStyles))
+        errors.push(
+            "architecture diagrams: literal colors bypass canonical tokens",
+        );
+    for (const [, token] of diagramStyles.matchAll(
+        /var\((--raccord-[\w-]+)/g,
     )) {
-        if (!tokenValues.has(color.toLowerCase()))
+        if (!tokens.has(token))
+            errors.push(`architecture diagrams: unknown token ${token}`);
+    }
+    for (const role of [
+        "success-soft",
+        "warning-soft",
+        "selected-soft",
+        "ink",
+        "slate",
+    ]) {
+        if (!diagramStyles.includes(`var(--raccord-${role})`))
             errors.push(
-                `architecture diagrams: ${color} is not a canonical token value`,
+                `architecture diagrams: missing canonical ${role} role`,
             );
     }
     return errors;

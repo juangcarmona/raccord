@@ -18,4 +18,7 @@ The following artifacts bind the approved product scope.
 ## 2. Qualify and publish
 
 - [x] 2.1 Verify the applied model, all citations, strict OpenSpec change and repository Markdown; inspect the exact product diff.
-- [ ] 2.2 Publish the operator recovery PR and inspect its actual current-head CI. Keep native blocked proof, main acceptance and runtime delivery separate.
+- [x] 2.2 Publish the operator recovery PR and inspect its actual head533b9dc CI. Keep native blocked proof, main acceptance and runtime delivery separate.
+- [x] 2.3 Reconcile current main without rewriting shared history or changing the approved numbering artifacts, and qualify legacy-to-ArcShape staging.
+
+Integration gate: inspect fresh combined-head CI and actual architecture artifacts before accepting this definition into main or activating runtime delivery.

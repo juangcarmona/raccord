@@ -21,7 +21,7 @@ Prefer one diagram per question. Keep the diagram to about twelve named nodes an
 - Name components by their role in Raccord and use the same terms as the owning section and implementation. Use a technology name only when the actual implementation or infrastructure names it.
 - Use solid lines for implemented relationships. A dashed line means optional configuration, development-only wiring or a future seam and must say which one; never draw a connected edge to suggest an integration that does not exist.
 - Use arrow labels for protocol, data or responsibility when the relationship would otherwise be ambiguous. Avoid decorative arrows and duplicate edges.
-- Use the shared palette: current application elements use pale green `#e6f4ea` with dark green borders `#1b5e36`; callers and system boundaries use pale blue `#eaf2f8` with dark blue borders `#245679`; optional or future elements use pale amber `#fff4d6` with dark amber borders `#805500` and dashed outlines. Keep text contrast high.
+- Use semantic `current`, `boundary`, `future` and `optional` classes. The ArcShape site integration maps these to the canonical Raccord success, selected and warning roles in light and dark appearances; source viewers retain Mermaid defaults without inline color declarations that would defeat appearance-aware tokens. Keep text contrast high.
 - Use the palette as a shared legend. Never use color as the only signal: include labels and use line or border style as a second cue. Add a diagram-specific legend only when its labels and shapes cannot explain the distinction.
 
 ## Accessibility and static rendering

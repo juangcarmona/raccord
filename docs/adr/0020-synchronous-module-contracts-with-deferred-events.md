@@ -70,4 +70,4 @@ We will make modules communicate only through synchronous, in-process interfaces
 ## References
 
 - Related: ADR-0004, ADR-0010, ADR-0018, ADR-0019
-- Runtime scenarios R-2 and R-5 in `docs/architecture/arc42/06-runtime-view.md`
+- Runtime scenarios R-2 and R-5 in `docs/architecture/arc42/06-runtime-view/README.md`

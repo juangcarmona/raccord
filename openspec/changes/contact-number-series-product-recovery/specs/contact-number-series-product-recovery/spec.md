@@ -29,3 +29,11 @@ Recovery MUST validate and explicitly apply CHG-CONTACT-NUMBER-SERIES-397 throug
 
 <!-- pdac:cite id="BR-WSP-CONTACT-NUMBER-SERIES-CONFIGURATION" digest="sha256:d6491901cbe82003e5ce323b7a979d0a2a6c33be2383d97e5db0f65920206371" -->
 <!-- pdac:cite id="SB-WSP-CONTACT-NUMBER-SERIES-ALLOCATION" digest="sha256:1c6c3ce42e36bc172f3b6e66bc595e0223a0673b03bfe62dba9978176a0f21f7" -->
+
+#### Scenario: Reconcile the accepted main baseline and legacy generated output
+
+- **GIVEN** main includes later Workspace decisions and a restored legacy architecture snapshot
+- **WHEN** the numbering definition branch incorporates main and the publisher rebuilds its generated architecture file
+- **THEN** the applied numbering artifacts and later Workspace decisions are preserved byte-for-byte
+- **AND** ArcShape renders to a fresh temporary output before the completed generated result replaces the restored site artifact
+- **AND** provider protection of authored output and all existing deployment conditions remain intact

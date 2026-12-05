@@ -26,3 +26,9 @@ ADR-0018 keeps settings in Workspace and contact creation in Contacts. ADR-0012 
 ## Verification
 
 Require zero overlay diagnostics before application, an exact provider diff with four added artifacts and one modified rule, zero accepted-model diagnostics after application, current citations and strict OpenSpec/Markdown validation. Forge checks bind the published PR head separately. Browser runtime qualification and feature acceptance occur during the later implementation.
+
+## Current-main reconciliation — 2026-12-05
+
+Preserve the historical provider application and its actual approval record; merging current main does not create a new native approval or application receipt. The only Git conflict is the process ledger, resolved by retaining current main plus this branch's added lesson. Numbering artifact bytes remain identical to the already applied PR447 head, while later first-administrator model changes remain present.
+
+The engineering publisher restores its previous generated site before rebuilding architecture. ArcShape deliberately rejects an existing legacy file without its ownership marker. Keep that safety check intact: generate a fresh temporary snapshot, then copy the completed file into the known generated `_site/architecture/index.html`. Qualify this with a disposable legacy output and actual provider rendering; preserve the real post-merge failure and require new-head CI.

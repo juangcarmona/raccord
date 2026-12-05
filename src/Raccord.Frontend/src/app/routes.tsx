@@ -14,12 +14,18 @@ import { ProjectsPage } from "../features/projects/ProjectsPage";
 import { AppShell } from "./AppShell";
 import { NotFoundPage } from "./NotFoundPage";
 import { SignInPage } from "../features/auth/SignInPage";
+import { SetupPage } from "../features/auth/SetupPage";
 import { RequireAuth } from "../features/auth/RequireAuth";
 import { AccountPage } from "../features/auth/AccountPage";
 import { RequireRoleManagement } from "../features/auth/RequireRoleManagement";
+import { ContactsPage } from "../features/contacts/ContactsPage";
+import { ContactFormPage } from "../features/contacts/ContactFormPage";
+import { ContactImportPage } from "../features/contacts/ContactImportPage";
+import { ContactOrganizationPage } from "../features/contacts/ContactOrganizationPage";
 
 export const routes: RouteObject[] = [
     { path: "sign-in", element: <SignInPage /> },
+    { path: "setup", element: <SetupPage /> },
     {
         element: <RequireAuth />,
         children: [
@@ -32,6 +38,11 @@ export const routes: RouteObject[] = [
                     { path: "projects/:id", element: <ProjectDetailPage /> },
                     { path: "customers", element: <CustomersPage /> },
                     { path: "customers/new", element: <NewCustomerPage /> },
+                    { path: "contacts", element: <ContactsPage /> },
+                    { path: "contacts/import", element: <ContactImportPage /> },
+                    { path: "contacts/:id/organization", element: <ContactOrganizationPage /> },
+                    { path: "contacts/new", element: <ContactFormPage /> },
+                    { path: "contacts/:id", element: <ContactFormPage /> },
                     { path: "drafts", element: <DraftsPage /> },
                     { path: "drafts/:id", element: <DraftPage /> },
                     { path: "invoices", element: <InvoicesPage /> },

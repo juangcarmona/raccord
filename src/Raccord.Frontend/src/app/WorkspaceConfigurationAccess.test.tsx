@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
-import { json, stubApi } from "../../test/render";
-import { I18nProvider } from "../../shared/i18n/I18nProvider";
-import { AppShell } from "../../app/AppShell";
-import { AuthProvider } from "./AuthProvider";
-import { RequireWorkspaceConfiguration } from "./RequireWorkspaceConfiguration";
+import { json, stubApi } from "../test/render";
+import { I18nProvider } from "../shared/i18n/I18nProvider";
+import { AppShell } from "./AppShell";
+import { AuthProvider } from "../features/auth/AuthProvider";
+import { RequireWorkspaceConfiguration } from "../features/auth/RequireWorkspaceConfiguration";
 
 describe("Workspace configuration access", () => {
     it.each([true, false])(

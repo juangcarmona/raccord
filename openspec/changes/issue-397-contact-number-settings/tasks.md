@@ -5,8 +5,8 @@
 - [x] 1. Add meaningful API TDD and migration regressions for configuration, uniqueness, concurrency and existing-number preservation.
 - [x] 2. Implement the Workspace domain/port, additive migration, audited optimistic settings update and transaction-safe Contacts allocation.
 - [x] 3. Expose permission-checked contracts, regenerate OpenAPI and implement accessible localized settings with stale-save recovery.
-- [ ] 4. Add frontend regressions and a manifest-selected Workspace/Contacts browser journey, including actual visual evidence.
-- [ ] 5. Run required formatting, architecture, security, provider, API and complete browser checks; review the process ledger and prepare a reviewable PR.
+- [x] 4. Add frontend regressions and a manifest-selected Workspace/Contacts browser journey, including actual visual evidence.
+- [x] 5. Run required formatting, architecture, security, provider, API and complete browser checks; review the process ledger and prepare a reviewable PR.
 
 Delivery gate: reconcile and qualify PR447 first, then inspect every required check on the runtime PR's actual current head. Keep native receipts, owner acceptance, merge and production publication distinct.
 

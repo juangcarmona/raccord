@@ -1,19 +1,19 @@
 // Reviewed source and successful synthetic evidence; neither tracker closure nor a model artifact proves implementation.
 export const verification = {
-    sourceRevision: "58c3cf4c3772998c7c6f5f30599243e1fd7876dc",
-    verifiedOn: "2026-11-18",
-    reviewedOn: "2026-12-04",
-    runId: 44407320873,
-    jobId: 135165993390,
+    sourceRevision: "f52cb911050354de033c7d5c5f95ad56a4cae00c",
+    verifiedOn: "2026-12-05",
+    reviewedOn: "2026-12-05",
+    runId: 47497181033,
+    jobId: 145602834913,
     conclusion: "success",
-    total: 43,
+    total: 44,
     failed: 0,
     skipped: 0,
     notRun: 0,
     selectedJourneysSha256:
-        "cfc7aeb5e752ddc2512de4d2dad7285cfc589da12e3ca81bde52dd194d1bd2f7",
+        "3e8535136fd7cbeacbfbdcf00871a4fa77e7ff76b0a41fd37dfa65906d36f723",
     jobLogSha256:
-        "6b3f06640941d75a2e7dfe541d931e87e862699b003fa4ad79471507e7690633",
+        "e1cae3aaa011b02508b9af1669fec9f98c275db717b3272e4628fe47c8d4954f",
     auditIssue: 277,
     auditComment: 6246362838,
     errors: 0,
@@ -42,7 +42,7 @@ export const capabilityInventory = [
                 testSha256:
                     "93c55ed8da4fce33324139d38a22d7c1ae81c72243e14a3d50522f476172f4cf",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "people",
@@ -63,7 +63,7 @@ export const capabilityInventory = [
                 testSha256:
                     "98ece59aa5081bb5e2c81f73c6fffff4493b98b1a4a663fcb750d9f81a610cf7",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "import",
@@ -84,7 +84,7 @@ export const capabilityInventory = [
                 testSha256:
                     "0889e53ade1005701392ce3151e6968a8c1b5c688f1ce4711b65c1f56282bac1",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "organization",
@@ -105,14 +105,36 @@ export const capabilityInventory = [
                 testSha256:
                     "c71d1a33d25a8e5bcea7ec8385c7e4b07fb91fdb3fe2258d1207ba85d16e9ad9",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
+            },
+            {
+                id: "numbering",
+                mode: "browser",
+                text: {
+                    es: "Configurar el prefijo y el número actual de los contactos nuevos, conservando los números existentes.",
+                    en: "Configure the prefix and current number for new contacts while preserving existing identifiers.",
+                },
+                definition: {
+                    id: "UC-WSP-CONFIGURE-CONTACT-NUMBER-SERIES",
+                    path: "docs/product/model/use-cases/uc-wsp-configure-contact-number-series.md",
+                    digest: "sha256:d7b20b9fb1594516f238f61f81bdee41d519563ca44b9b56dd5a9030b4904004",
+                    sourceSha256:
+                        "d7b20b9fb1594516f238f61f81bdee41d519563ca44b9b56dd5a9030b4904004",
+                },
+                test: "tests/Raccord.EndToEndTests/Workspace/ContactNumberSeriesJourney_Should_ConfigureFutureContactNumbers.cs",
+                implementation:
+                    "src/modules/Workspace/Raccord.Modules.Workspace/ContactNumberSettings.cs",
+                testSha256:
+                    "c3c9f62b6951dea75592a7c09a88ed1fed062c106f86cbc18230fd79ea6048b2",
+                implementationSha256:
+                    "825889acd7d8eca8b04a711638253659c6af3e7bcd46215ae35828708b631550",
             },
         ],
         gap: {
-            issue: 397,
+            issue: 300,
             text: {
-                es: "La configuración de la serie numérica sigue pendiente.",
-                en: "Configurable contact numbering is still pending.",
+                es: "El copiado de valores comerciales del contacto a proyectos nuevos sigue pendiente.",
+                en: "Copying contact commercial defaults into new projects is still pending.",
             },
         },
     },
@@ -138,7 +160,7 @@ export const capabilityInventory = [
                 testSha256:
                     "9e8f764c4296d79b96c0401d2ff5e77923f1b7b5c047cf7f0d27fe26b48aadf7",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "project-context",
@@ -159,7 +181,7 @@ export const capabilityInventory = [
                 testSha256:
                     "b71b0ad29c5a5fbea7a5675a9b2f6ac011e13708b223c65f33b4e6a6936710d1",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -192,7 +214,7 @@ export const capabilityInventory = [
                 testSha256:
                     "999c2cc40ed650e651963588bd90c82078f1a3a210670058c8387a4c1f6977d6",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -225,7 +247,7 @@ export const capabilityInventory = [
                 testSha256:
                     "b20d1fc3c50c67a078360141d38358a05f4fcd54cde0dd986bf364b9586c6979",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "pdf",
@@ -246,7 +268,7 @@ export const capabilityInventory = [
                 testSha256:
                     "3c4e14782e1640044ec6d26c3882297ae04823ac17b9359754958da7002ac7f3",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -279,7 +301,7 @@ export const capabilityInventory = [
                 testSha256:
                     "da3d8d1d60539c8f6dc02eccb8f079537317938b42da05e03d17c3421c011a98",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -312,7 +334,7 @@ export const capabilityInventory = [
                 testSha256:
                     "da3d8d1d60539c8f6dc02eccb8f079537317938b42da05e03d17c3421c011a98",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -345,7 +367,7 @@ export const capabilityInventory = [
                 testSha256:
                     "52945bd71aa9ed30410885b866ff5b255739c900533f7f26ec9ddbe6c773dccc",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "planning",
@@ -366,7 +388,7 @@ export const capabilityInventory = [
                 testSha256:
                     "5ac17835cc087fa04b3d517127a5cf00bfee653ffa61b7ba71168f216a7e8bcf",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -399,7 +421,7 @@ export const capabilityInventory = [
                 testSha256:
                     "5803a9ce6fc4601a48187373bb089259360c1db5c89cc537690656d2efcdf5a1",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
             {
                 id: "delivery-record",
@@ -420,7 +442,7 @@ export const capabilityInventory = [
                 testSha256:
                     "23b180c143f39728a0c5e86df084288fe52da7f890256030bd09fbd3b1b19a6b",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {
@@ -454,7 +476,7 @@ export const capabilityInventory = [
                 testSha256:
                     "7b64e425d635f8e96f31b0e472d002f9c1e165df57b4c5bc17a1683c051042d5",
                 implementationSha256:
-                    "c343a40f321160ecd152d609cd29c3a0a09869a82c08e46c2841619c42658567",
+                    "a489c2c5331b36a9932999e29b8790fa2b28ebb3eb285a14e0e729c0c1dd3c81",
             },
             {
                 id: "account",
@@ -476,7 +498,7 @@ export const capabilityInventory = [
                 testSha256:
                     "517c190744c066290557860943a079ab46cb422f14a7f88b112be6b6abd6d2b6",
                 implementationSha256:
-                    "c343a40f321160ecd152d609cd29c3a0a09869a82c08e46c2841619c42658567",
+                    "a489c2c5331b36a9932999e29b8790fa2b28ebb3eb285a14e0e729c0c1dd3c81",
             },
             {
                 id: "roles",
@@ -530,7 +552,7 @@ export const capabilityInventory = [
                 testSha256:
                     "d5032dd58ddd331d648f5c9102bed9214596c2e4b5baf322fbe208ea79579435",
                 implementationSha256:
-                    "ee6f77c07bb8df78090d0c99e3cda48c53b698bdb2fe5ebb6e49be0fede9c49d",
+                    "5e4aa12e55f40a26da041978debe8a65fdafaa4335a1dfe2a1ad33b7adaa9020",
             },
         ],
         gap: {

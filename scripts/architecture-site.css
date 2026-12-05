@@ -1,0 +1,101 @@
+/* Loaded after ArcShape styles, including its explicit appearance selectors. */
+:root:root {
+    --bg: var(--raccord-cloud);
+    --panel: var(--raccord-selected-soft);
+    --raise: var(--raccord-white);
+    --ink: var(--raccord-ink);
+    --text: var(--raccord-ink);
+    --muted: var(--raccord-slate);
+    --line: var(--raccord-border);
+    --line-strong: var(--raccord-slate);
+    --accent: var(--raccord-action);
+    --accent-soft: var(--raccord-selected-soft);
+    --mark: var(--raccord-warning-soft);
+    --code-bg: var(--raccord-white);
+    --edge: var(--raccord-slate);
+    --cat-quality: var(--raccord-action);
+    --cat-views: var(--raccord-success);
+    --cat-concepts: var(--raccord-warning);
+    --cat-other: var(--raccord-slate);
+    --space-4: var(--raccord-space-4);
+    --radius-md: var(--raccord-radius-md);
+    --focus-width: var(--raccord-focus-width);
+    --sans: var(--raccord-font-sans);
+    --mono: var(--raccord-font-mono);
+    font-family: var(--raccord-font-sans);
+}
+
+:focus-visible {
+    outline: var(--raccord-focus-width) solid var(--raccord-selected);
+    outline-offset: var(--raccord-focus-offset);
+}
+
+/* Mermaid emits literal fills; override shared roles without changing its SVG geometry. */
+.doc figure.diagram {
+    background: var(--raccord-white);
+    color: var(--raccord-ink);
+    border-color: var(--raccord-border);
+}
+.doc figure.diagram figcaption {
+    color: var(--raccord-slate);
+    border-color: var(--raccord-border);
+}
+.doc figure.diagram figcaption a {
+    color: var(--raccord-action);
+}
+.doc figure.diagram .diagram-title {
+    color: var(--raccord-ink);
+}
+.doc figure.diagram svg {
+    background: var(--raccord-white) !important;
+}
+.doc figure.diagram svg .node :is(rect, circle, ellipse, polygon, path),
+.doc figure.diagram svg .cluster rect {
+    fill: var(--raccord-selected-soft) !important;
+    stroke: var(--raccord-action) !important;
+}
+.doc
+    figure.diagram
+    svg
+    :is(.actor, .activation0, .activation1, .activation2, .labelBox) {
+    fill: var(--raccord-selected-soft) !important;
+    stroke: var(--raccord-action) !important;
+}
+.doc figure.diagram svg .note {
+    fill: var(--raccord-warning-soft) !important;
+    stroke: var(--raccord-warning) !important;
+}
+.doc
+    figure.diagram
+    svg
+    .node.current
+    :is(rect, circle, ellipse, polygon, path) {
+    fill: var(--raccord-success-soft) !important;
+    stroke: var(--raccord-success) !important;
+}
+.doc
+    figure.diagram
+    svg
+    .node:is(.future, .optional)
+    :is(rect, circle, ellipse, polygon, path) {
+    fill: var(--raccord-warning-soft) !important;
+    stroke: var(--raccord-warning) !important;
+}
+.doc figure.diagram svg :is(text, tspan, .nodeLabel, .edgeLabel) {
+    fill: var(--raccord-ink) !important;
+    color: var(--raccord-ink) !important;
+}
+.doc
+    figure.diagram
+    svg
+    :is(.flowchart-link, .messageLine0, .messageLine1, .actor-line, .loopLine) {
+    stroke: var(--raccord-slate) !important;
+}
+.doc figure.diagram svg marker path {
+    fill: var(--raccord-slate) !important;
+    stroke: var(--raccord-slate) !important;
+}
+.doc figure.diagram svg :is(.labelBkg, .edgeLabel rect) {
+    fill: var(--raccord-white) !important;
+    background: var(--raccord-white) !important;
+}

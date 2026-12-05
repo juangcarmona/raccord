@@ -73,4 +73,4 @@ We will write every use case as a single-file slice, dispatched through an in-ho
 ## References
 
 - Related: ADR-0005, ADR-0011, ADR-0014, ADR-0018, ADR-0019, ADR-0021
-- Error contract: `docs/architecture/arc42/08-cross-cutting-concepts.md`
+- Error contract: `docs/architecture/arc42/08-cross-cutting-concepts/README.md`

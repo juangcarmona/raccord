@@ -67,4 +67,4 @@ We will give every module its own DbContext and PostgreSQL schema in the one Rac
 ## References
 
 - Related: ADR-0004, ADR-0005, ADR-0007, ADR-0010, ADR-0018, ADR-0020
-- Runtime scenario R-2 in `docs/architecture/arc42/06-runtime-view.md`
+- Runtime scenario R-2 in `docs/architecture/arc42/06-runtime-view/README.md`

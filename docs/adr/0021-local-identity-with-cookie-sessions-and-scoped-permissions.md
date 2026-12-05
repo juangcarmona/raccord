@@ -80,4 +80,4 @@ We will authenticate with ASP.NET Core Identity and an HttpOnly cookie on the sa
 - Related: ADR-0011, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0022
 - Product model: `docs/product/model/domain/bounded-contexts/bc-workspace.md`, `docs/product/model/domain/terms/term-role-permission.md`, `term-predefined-role.md`, `term-user-role.md`, `term-external-sign-in.md`
 - Journey: `docs/product/model/journeys/jrn-wsp-set-up-workspace.md`
-- Risk R-1 and debt D-9 in `docs/architecture/arc42/11-risks-and-technical-debt.md`
+- Risk R-1 and debt D-9 in `docs/architecture/arc42/11-risks-and-technical-debt/README.md`

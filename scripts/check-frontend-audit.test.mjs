@@ -1,202 +1,98 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { evaluateAudit } from "./check-frontend-audit.mjs";
 
-const now = Date.parse("2026-11-18T16:00:00Z");
-function fixture() {
-    const lock = JSON.stringify({
-        packages: {
-            "node_modules/picomatch": { version: "4.0.7", dev: true },
-            "node_modules/vite": { version: "7.3.1", dev: true },
-        },
-    });
-    const advisory = {
-        source: 1247710,
-        name: "picomatch",
-        dependency: "picomatch",
-        url: "https://github.com/advisories/GHSA-fc5q-39xc-vjpf",
-        severity: "high",
+function fixture(severity = null) {
+    const vulnerabilities = severity
+        ? {
+              dependency: {
+                  name: "dependency",
+                  severity,
+                  nodes: ["node_modules/dependency"],
+                  via: [
+                      {
+                          severity,
+                          source: 123,
+                          url: "https://github.com/advisories/example",
+                      },
+                  ],
+              },
+          }
+        : {};
+    const counts = {
+        info: 0,
+        low: 0,
+        moderate: 0,
+        high: 0,
+        critical: 0,
+        total: severity ? 1 : 0,
     };
+    if (severity) counts[severity] = 1;
     return {
-        lock,
-        policy: {
-            schemaVersion: 1,
-            advisory: "GHSA-fc5q-39xc-vjpf",
-            advisorySource: 1247710,
-            approvedBy: "juangcarmona",
-            approvedAt: "2026-11-18T15:39:32Z",
-            expiresAt: "2026-11-24T20:45:00Z",
-            approvalUrl:
-                "https://github.com/juangcarmona/raccord/issues/294#issuecomment-6983388300",
-            reason: "Owner accepts the bounded development-tool risk.",
-            lockfileSha256: createHash("sha256").update(lock).digest("hex"),
-            allowedNodes: ["node_modules/picomatch", "node_modules/vite"],
-        },
-        report: {
-            auditReportVersion: 2,
-            vulnerabilities: {
-                picomatch: {
-                    name: "picomatch",
-                    severity: "high",
-                    via: [advisory],
-                    nodes: ["node_modules/picomatch"],
-                },
-                vite: {
-                    name: "vite",
-                    severity: "high",
-                    via: ["picomatch"],
-                    nodes: ["node_modules/vite"],
-                },
-            },
-            metadata: {
-                vulnerabilities: {
-                    info: 0,
-                    low: 0,
-                    moderate: 0,
-                    high: 2,
-                    critical: 0,
-                    total: 2,
-                },
-            },
-        },
+        auditReportVersion: 2,
+        vulnerabilities,
+        metadata: { vulnerabilities: counts },
     };
 }
-function check(f, time = now) {
-    return evaluateAudit(f.report, f.lock, f.policy, time);
-}
-function changeLock(f, edit) {
-    const lock = JSON.parse(f.lock);
-    edit(lock);
-    f.lock = JSON.stringify(lock);
-    f.policy.lockfileSha256 = createHash("sha256").update(f.lock).digest("hex");
-}
-
-test("Accepts only the approved direct and transitive development findings", () => {
-    const result = check(fixture());
-    assert.equal(result.exceptionApplied, true);
-    assert.equal(result.counts.high, 2);
+test("A clean report passes without any exception or approval record", () =>
+    assert.equal(evaluateAudit(fixture()).exceptionApplied, false));
+for (const severity of ["info", "low", "moderate"])
+    test(`Preserves the high threshold while retaining ${severity} findings`, () =>
+        assert.equal(evaluateAudit(fixture(severity)).counts[severity], 1));
+for (const severity of ["high", "critical"])
+    test(`Blocks every ${severity} finding without waivers`, () =>
+        assert.throws(
+            () => evaluateAudit(fixture(severity)),
+            /block delivery/,
+        ));
+test("The former picomatch waiver no longer grants an exception", () => {
+    const report = fixture("high");
+    report.vulnerabilities.dependency.via[0].source = 1247710;
+    report.vulnerabilities.dependency.via[0].url =
+        "https://github.com/advisories/GHSA-fc5q-39xc-vjpf";
+    assert.throws(() => evaluateAudit(report), /block delivery/);
 });
-test("Does not claim an exception when the report is clean", () => {
-    const f = fixture();
-    f.report.vulnerabilities = {};
-    f.report.metadata.vulnerabilities.high =
-        f.report.metadata.vulnerabilities.total = 0;
-    assert.equal(check(f).exceptionApplied, false);
+test("Rejects unknown or malformed report envelopes", () => {
+    for (const report of [
+        null,
+        [],
+        {},
+        { ...fixture(), auditReportVersion: 1 },
+    ])
+        assert.throws(() => evaluateAudit(report), /Malformed/);
 });
-test("Refuses at the exact deadline and after expiry", () => {
-    for (const time of ["2026-11-24T20:45:00Z", "2026-11-25T00:00:00Z"])
-        assert.throws(() => check(fixture(), Date.parse(time)), /expired/);
-});
-test("Refuses missing approval, future approval and an extended deadline", () => {
+test("Rejects mismatched counts and totals", () => {
     for (const edit of [
-        (f) => {
-            delete f.policy.approvalUrl;
-        },
-        (f) => {
-            f.policy.approvedAt = "2026-11-19T00:00:00Z";
-        },
-        (f) => {
-            f.policy.expiresAt = "2026-11-25T00:00:00Z";
-        },
+        (r) => r.metadata.vulnerabilities.low++,
+        (r) => r.metadata.vulnerabilities.total++,
+        (r) => (r.metadata.vulnerabilities.high = -1),
     ]) {
-        const f = fixture();
-        edit(f);
-        assert.throws(() => check(f));
+        const report = fixture();
+        edit(report);
+        assert.throws(() => evaluateAudit(report), /disagree/);
     }
 });
-test("Refuses a changed dependency graph", () => {
-    const f = fixture();
-    f.lock += "\n";
-    assert.throws(() => check(f), /graph changed/);
+test("Rejects a finding that hides a higher advisory severity", () => {
+    const report = fixture("moderate");
+    report.vulnerabilities.dependency.via[0].severity = "critical";
+    assert.throws(() => evaluateAudit(report), /understates/);
 });
-test("Refuses the same advisory in a production dependency", () => {
-    const f = fixture();
-    changeLock(f, (lock) => {
-        delete lock.packages["node_modules/picomatch"].dev;
-    });
-    assert.throws(() => check(f), /development graph/);
-});
-test("Refuses unknown and unapproved dependency nodes", () => {
-    for (const path of ["node_modules/unknown", "node_modules/vite"]) {
-        const f = fixture();
-        f.report.vulnerabilities.picomatch.nodes = [path];
-        f.policy.allowedNodes = ["node_modules/picomatch"];
-        assert.throws(() => check(f), /Unknown dependency|development graph/);
+test("Rejects unresolvable and cyclic transitive advisories", () => {
+    for (const target of ["missing", "dependency"]) {
+        const report = fixture("moderate");
+        report.vulnerabilities.dependency.via = [target];
+        assert.throws(() => evaluateAudit(report), /Unknown|Cyclic/);
     }
 });
-test("Refuses another advisory hidden inside the transitive chain", () => {
-    const f = fixture();
-    f.report.vulnerabilities.picomatch.via.push({
-        source: 999,
-        name: "picomatch",
-        dependency: "picomatch",
-        url: "https://github.com/advisories/GHSA-aaaa-bbbb-cccc",
-        severity: "high",
-    });
-    assert.throws(() => check(f), /Unapproved/);
-});
-test("Refuses a substituted URL even with the approved numeric source", () => {
-    const f = fixture();
-    f.report.vulnerabilities.picomatch.via[0].url = "https://example.com";
-    assert.throws(() => check(f), /Unapproved/);
-});
-test("Never excepts a critical finding", () => {
-    const f = fixture();
-    f.report.vulnerabilities.picomatch.severity = "critical";
-    f.report.metadata.vulnerabilities.high = 1;
-    f.report.metadata.vulnerabilities.critical = 1;
-    assert.throws(() => check(f), /Critical/);
-});
-test("Refuses unknown or cyclic transitive chains", () => {
-    for (const via of ["unknown", "vite"]) {
-        const f = fixture();
-        f.report.vulnerabilities.picomatch.via = [via];
-        assert.throws(() => check(f), /Unknown audit|Cyclic/);
-    }
-});
-test("Refuses malformed reports, advisory data and inconsistent counts", () => {
+test("Rejects malformed findings and empty advisory chains", () => {
     for (const edit of [
-        (f) => {
-            f.report.error = { code: "EAUDIT" };
-        },
-        (f) => {
-            f.report.auditReportVersion = 1;
-        },
-        (f) => {
-            delete f.report.metadata;
-        },
-        (f) => {
-            f.report.metadata.vulnerabilities.high = 0;
-        },
-        (f) => {
-            f.report.metadata.vulnerabilities.total = 0;
-        },
-        (f) => {
-            delete f.report.vulnerabilities.picomatch.nodes;
-        },
-        (f) => {
-            f.report.vulnerabilities.picomatch.via = [{}];
-        },
-        (f) => {
-            f.report.vulnerabilities.picomatch.severity = "unknown";
-        },
-        (f) => {
-            f.report.vulnerabilities.picomatch.severity = "moderate";
-            f.report.metadata.vulnerabilities.high = 1;
-            f.report.metadata.vulnerabilities.moderate = 1;
-        },
+        (v) => (v.via = []),
+        (v) => (v.nodes = []),
+        (v) => (v.severity = "unknown"),
+        (v) => (v.via[0].url = "file:///tmp/advisory"),
     ]) {
-        const f = fixture();
-        edit(f);
-        assert.throws(() => check(f));
+        const report = fixture("low");
+        edit(report.vulnerabilities.dependency);
+        assert.throws(() => evaluateAudit(report), /Malformed/);
     }
-});
-
-test("Preserves npm severity for transitive findings without weakening direct advisories", () => {
-    const f = fixture();
-    f.report.vulnerabilities.vite.severity = "moderate";
-    f.report.metadata.vulnerabilities.high = 1;
-    f.report.metadata.vulnerabilities.moderate = 1;
-    assert.equal(check(f).counts.high, 1);
 });

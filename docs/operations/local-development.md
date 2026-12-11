@@ -105,6 +105,12 @@ Every meaningful change ships an OpenSpec change under `openspec/changes/` (prop
 npx -y @fission-ai/openspec@1.15.0 validate --all --no-interactive
 ```
 
+### Lighthouse skills and repository preparation
+
+The selected Lighthouse catalog is pinned in `lighthouse.json`, `package.json` and `.lighthouse/skills.json`; the latter records all 18 methods, their resources and the upstream revision. Select `write-maintainable-code` for implementation, `design-interfaces` for interface work, `write-for-llms` for agent-facing instructions and `write-like-human` for human-facing prose; use `review-pr` for candidate review while retaining the existing `/review` delivery-closure contract. Lifecycle commands remain wrappers that compose applicable skills rather than replacing their gates.
+
+Use the Lighthouse repository-preparation composition for repository guidance. Product authority remains ProductShape's configured `docs/product/` model, and architecture authority remains the installed ArcShape tooling plus canonical material under `docs/architecture/arc42/` and `docs/architecture/architecture-rules.md`; do not create substitute models or documents from absent Lighthouse pins. The Lighthouse manifest currently leaves `integrations.productShape` and `integrations.arcShape` unset, so these repository authorities are not registered as Lighthouse integrations even though ProductShape configuration/model files and the ArcShape CLI package are present. Package installation and local verification do not establish worker adoption or operational activation.
+
 ## Changing the API contract
 
 After changing endpoints or contracts, regenerate the OpenAPI document and TypeScript types and commit both (CI checks drift):

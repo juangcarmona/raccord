@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "description": "Repository-local Lighthouse verification tooling",
   "devDependencies": {
-    "@fission-ai/openspec": "1.15.0",
-    "@juangcarmona/lighthouse": "0.13.27",
-    "@juangcarmona/lighthouse-sdlc": "0.30.1",
     "@arcshape/cli": "0.4.0",
+    "@fission-ai/openspec": "1.15.0",
+    "@juangcarmona/lighthouse": "0.15.1",
+    "@juangcarmona/lighthouse-sdlc": "0.33.0",
     "puppeteer": "25.16.0"
   },
   "overrides": {
